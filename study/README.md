@@ -17,6 +17,7 @@ Mỗi module cũng có mục **Dùng khi đi làm**, cho biết kiến thức đ
 
 | # | Module | Nội dung chính | Thời gian gợi ý |
 | --- | --- | --- | --- |
+| 00 | [Sổ tay tổng hợp bảo vệ (từ A đến Z)](00-tong-hop-bao-ve.md) | Toàn bộ câu chuyện đồ án trong 1 file: toán, kiến trúc, quyết định thiết kế, số liệu i5/i7, chiến thuật bảo vệ nhóm 2 người | 1–2 ngày |
 | 01 | [Rust cơ bản](01-rust-co-ban.md) | Ownership, borrowing, lifetime, enum/match, trait, xử lý lỗi, Cargo, test | 1 tuần |
 | 02 | [Rust cho lập trình hệ thống và hiệu năng](02-rust-he-thong.md) | Bố cục bộ nhớ, slice, SIMD, Rayon, Arc/Mutex, `unsafe`, FFI, `dlopen` | 1 tuần |
 | 03 | [Async, web server và streaming](03-async-web-streaming.md) | Tokio, Axum, `spawn_blocking`, Semaphore, channel có giới hạn, SSE, hủy request | 4 ngày |

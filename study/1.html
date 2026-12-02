@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" style="--vscode-font-family: system-ui, &quot;Ubuntu&quot;, &quot;Droid Sans&quot;, sans-serif; --vscode-font-weight: normal; --vscode-font-size: 13px; --vscode-editor-font-family: 'Droid Sans Mono', monospace; --vscode-editor-font-weight: normal; --vscode-editor-font-size: 14px; --text-link-decoration: none; --vscode-foreground: #bfbfbf; --vscode-strongForeground: #ffffff; --vscode-disabledForeground: #555555; --vscode-errorForeground: #f48771; --vscode-descriptionForeground: #8c8c8c; --vscode-icon-foreground: #8c8c8c; --vscode-focusBorder: rgba(57, 148, 188, 0.7); --vscode-textLink-foreground: #48a0c7; --vscode-textLink-activeForeground: #53a5ca; --vscode-textSeparator-foreground: #2a2a2a; --vscode-textPreformat-foreground: #8c8c8c; --vscode-textPreformat-background: #262626; --vscode-textBlockQuote-background: #242526; --vscode-textBlockQuote-border: #2a2b2c; --vscode-textCodeBlock-background: #242526; --vscode-sash-hoverBorder: rgba(57, 148, 188, 0.7); --vscode-badge-background: #307e9f; --vscode-badge-foreground: #ffffff; --vscode-activityWarningBadge-foreground: #202020; --vscode-activityWarningBadge-background: #cca700; --vscode-activityErrorBadge-foreground: #ffffff; --vscode-activityErrorBadge-background: #f48771; --vscode-scrollbar-shadow: rgba(25, 27, 29, 0.3); --vscode-scrollbarSlider-background: rgba(168, 169, 170, 0.52); --vscode-scrollbarSlider-hoverBackground: rgba(168, 169, 170, 0.56); --vscode-scrollbarSlider-activeBackground: rgba(168, 169, 170, 0.61); --vscode-progressBar-background: #878889; --vscode-chart-line: #236b8e; --vscode-chart-axis: rgba(191, 191, 191, 0.4); --vscode-chart-guide: rgba(191, 191, 191, 0.2); --vscode-editor-background: #121314; --vscode-editor-foreground: #bbbebf; --vscode-editorStickyScroll-background: #121314; --vscode-editorStickyScrollGutter-background: #121314; --vscode-editorStickyScrollHover-background: #202122; --vscode-editorStickyScroll-border: #2a2b2c; --vscode-editorStickyScroll-shadow: rgba(25, 27, 29, 0.3); --vscode-editorWidget-background: #202122; --vscode-editorWidget-foreground: #bfbfbf; --vscode-editorWidget-border: #2a2b2c; --vscode-editorError-foreground: #f14c4c; --vscode-editorWarning-foreground: #cca700; --vscode-editorInfo-foreground: #59a4f9; --vscode-editorHint-foreground: rgba(238, 238, 238, 0.7); --vscode-editorLink-activeForeground: #3a94bc; --vscode-editor-selectionBackground: rgba(39, 103, 130, 0.87); --vscode-editor-inactiveSelectionBackground: rgba(39, 103, 130, 0.38); --vscode-editor-selectionHighlightBackground: rgba(39, 103, 130, 0.38); --vscode-editor-compositionBorder: #ffffff; --vscode-editor-findMatchBackground: rgba(39, 103, 130, 0.56); --vscode-editor-findMatchHighlightBackground: rgba(39, 103, 130, 0.5); --vscode-editor-findRangeHighlightBackground: rgba(255, 255, 255, 0.07); --vscode-editor-hoverHighlightBackground: rgba(255, 255, 255, 0.07); --vscode-editorHoverWidget-background: #202122; --vscode-editorHoverWidget-foreground: #bfbfbf; --vscode-editorHoverWidget-border: #2a2b2c; --vscode-editorHoverWidget-statusBarBackground: #262829; --vscode-editorInlayHint-foreground: #969696; --vscode-editorInlayHint-background: rgba(48, 126, 159, 0.1); --vscode-editorInlayHint-typeForeground: #969696; --vscode-editorInlayHint-typeBackground: rgba(48, 126, 159, 0.1); --vscode-editorInlayHint-parameterForeground: #969696; --vscode-editorInlayHint-parameterBackground: rgba(48, 126, 159, 0.1); --vscode-editorLightBulb-foreground: #ffcc00; --vscode-editorLightBulbAutoFix-foreground: #75beff; --vscode-editorLightBulbAi-foreground: #ffcc00; --vscode-editor-snippetTabstopHighlightBackground: rgba(124, 124, 124, 0.3); --vscode-editor-snippetFinalTabstopHighlightBorder: #525252; --vscode-diffEditor-insertedTextBackground: rgba(87, 171, 90, 0.3); --vscode-diffEditor-removedTextBackground: rgba(244, 112, 103, 0.3); --vscode-diffEditor-insertedLineBackground: rgba(52, 125, 57, 0.15); --vscode-diffEditor-removedLineBackground: rgba(201, 60, 55, 0.15); --vscode-diffEditor-diagonalFill: rgba(204, 204, 204, 0.2); --vscode-diffEditor-unchangedRegionBackground: #191a1b; --vscode-diffEditor-unchangedRegionForeground: #bfbfbf; --vscode-diffEditor-unchangedCodeBackground: rgba(116, 116, 116, 0.16); --vscode-widget-shadow: rgba(0, 0, 0, 0.36); --vscode-widget-border: #2a2b2c; --vscode-toolbar-hoverBackground: rgba(90, 93, 94, 0.31); --vscode-toolbar-activeBackground: rgba(255, 255, 255, 0.2); --vscode-breadcrumb-foreground: #8c8c8c; --vscode-breadcrumb-background: #121314; --vscode-breadcrumb-focusForeground: #bfbfbf; --vscode-breadcrumb-activeSelectionForeground: #bfbfbf; --vscode-breadcrumbPicker-background: #202122; --vscode-merge-currentHeaderBackground: rgba(64, 200, 174, 0.5); --vscode-merge-currentContentBackground: rgba(64, 200, 174, 0.2); --vscode-merge-incomingHeaderBackground: rgba(64, 166, 255, 0.5); --vscode-merge-incomingContentBackground: rgba(64, 166, 255, 0.2); --vscode-merge-commonHeaderBackground: rgba(96, 96, 96, 0.4); --vscode-merge-commonContentBackground: rgba(96, 96, 96, 0.16); --vscode-editorOverviewRuler-currentContentForeground: rgba(64, 200, 174, 0.5); --vscode-editorOverviewRuler-incomingContentForeground: rgba(64, 166, 255, 0.5); --vscode-editorOverviewRuler-commonContentForeground: rgba(96, 96, 96, 0.4); --vscode-editorOverviewRuler-findMatchForeground: rgba(58, 148, 188, 0.6); --vscode-editorOverviewRuler-selectionHighlightForeground: rgba(160, 160, 160, 0.8); --vscode-problemsErrorIcon-foreground: #f14c4c; --vscode-problemsWarningIcon-foreground: #cca700; --vscode-problemsInfoIcon-foreground: #59a4f9; --vscode-minimap-findMatchHighlight: rgba(39, 103, 130, 0.5); --vscode-minimap-selectionOccurrenceHighlight: rgba(39, 103, 130, 0.38); --vscode-minimap-selectionHighlight: rgba(39, 103, 130, 0.87); --vscode-minimap-infoHighlight: #59a4f9; --vscode-minimap-warningHighlight: #cca700; --vscode-minimap-errorHighlight: rgba(255, 18, 18, 0.7); --vscode-minimap-foregroundOpacity: #000000; --vscode-minimapSlider-background: rgba(168, 169, 170, 0.52); --vscode-minimapSlider-hoverBackground: rgba(168, 169, 170, 0.56); --vscode-minimapSlider-activeBackground: rgba(168, 169, 170, 0.61); --vscode-charts-foreground: #cccccc; --vscode-charts-lines: rgba(200, 202, 204, 0.5); --vscode-charts-red: #ef8773; --vscode-charts-blue: #57a3f8; --vscode-charts-yellow: #e0b97f; --vscode-charts-orange: #cd861a; --vscode-charts-green: #86cf86; --vscode-charts-purple: #ad80d7; --vscode-list-focusBackground: rgba(255, 255, 255, 0.13); --vscode-list-focusForeground: #bfbfbf; --vscode-list-focusOutline: rgba(57, 148, 188, 0.7); --vscode-list-activeSelectionBackground: rgba(255, 255, 255, 0.13); --vscode-list-activeSelectionForeground: #ededed; --vscode-list-activeSelectionIconForeground: #ffffff; --vscode-list-inactiveSelectionBackground: #2c2d2e; --vscode-list-inactiveSelectionForeground: #ededed; --vscode-list-hoverBackground: rgba(255, 255, 255, 0.08); --vscode-list-hoverForeground: #bfbfbf; --vscode-list-dropBackground: rgba(57, 148, 188, 0.1); --vscode-list-dropBetweenBackground: #8c8c8c; --vscode-list-highlightForeground: #48a0c7; --vscode-list-focusHighlightForeground: #48a0c7; --vscode-list-invalidItemForeground: #444444; --vscode-list-errorForeground: #f48771; --vscode-list-warningForeground: #e5ba7d; --vscode-listFilterWidget-background: #202122; --vscode-listFilterWidget-outline: rgba(0, 0, 0, 0); --vscode-listFilterWidget-noMatchesOutline: #be1100; --vscode-listFilterWidget-shadow: rgba(0, 0, 0, 0.36); --vscode-list-filterMatchBackground: rgba(39, 103, 130, 0.5); --vscode-list-deemphasizedForeground: #8c8c8c; --vscode-tree-indentGuidesStroke: #585858; --vscode-tree-inactiveIndentGuidesStroke: rgba(88, 88, 88, 0.4); --vscode-tree-tableColumnsBorder: rgba(204, 204, 204, 0.13); --vscode-tree-tableOddRowsBackground: rgba(191, 191, 191, 0.04); --vscode-editorActionList-background: #202122; --vscode-editorActionList-foreground: #bfbfbf; --vscode-editorActionList-focusForeground: #ededed; --vscode-editorActionList-focusBackground: rgba(255, 255, 255, 0.13); --vscode-input-background: #191a1b; --vscode-input-foreground: #bfbfbf; --vscode-input-border: #333536; --vscode-inputOption-activeBorder: #2a2b2c; --vscode-inputOption-hoverBackground: rgba(90, 93, 94, 0.5); --vscode-inputOption-activeBackground: #313233; --vscode-inputOption-activeForeground: #bfbfbf; --vscode-input-placeholderForeground: #555555; --vscode-inputValidation-infoBackground: #1e3a47; --vscode-inputValidation-infoForeground: #bfbfbf; --vscode-inputValidation-infoBorder: #3994bc; --vscode-inputValidation-warningBackground: #352a05; --vscode-inputValidation-warningForeground: #bfbfbf; --vscode-inputValidation-warningBorder: #b89500; --vscode-inputValidation-errorBackground: #3a1d1d; --vscode-inputValidation-errorForeground: #bfbfbf; --vscode-inputValidation-errorBorder: #be1100; --vscode-dropdown-background: #191a1b; --vscode-dropdown-listBackground: #191a1b; --vscode-dropdown-foreground: #bfbfbf; --vscode-dropdown-border: #333536; --vscode-button-foreground: #ffffff; --vscode-button-separator: rgba(255, 255, 255, 0.4); --vscode-button-background: #297aa0; --vscode-button-hoverBackground: #2b7da3; --vscode-button-border: #297aa0; --vscode-button-secondaryForeground: #cccccc; --vscode-button-secondaryBackground: rgba(0, 0, 0, 0); --vscode-button-secondaryBorder: #333536; --vscode-button-secondaryHoverBackground: rgba(255, 255, 255, 0.06); --vscode-radio-activeForeground: #bfbfbf; --vscode-radio-activeBackground: #313233; --vscode-radio-activeBorder: #2a2b2c; --vscode-radio-inactiveBorder: rgba(191, 191, 191, 0.2); --vscode-radio-inactiveHoverBackground: rgba(90, 93, 94, 0.5); --vscode-checkbox-background: #242526; --vscode-checkbox-selectBackground: #202122; --vscode-checkbox-foreground: #8c8c8c; --vscode-checkbox-border: #707070; --vscode-checkbox-selectBorder: #8c8c8c; --vscode-checkbox-disabled\.background: #464647; --vscode-checkbox-disabled\.foreground: #696a6a; --vscode-keybindingLabel-background: rgba(128, 128, 128, 0.17); --vscode-keybindingLabel-foreground: #cccccc; --vscode-keybindingLabel-border: rgba(51, 51, 51, 0.6); --vscode-keybindingLabel-bottomBorder: rgba(68, 68, 68, 0.6); --vscode-menu-border: #2a2b2c; --vscode-menu-foreground: #bfbfbf; --vscode-menu-background: #202122; --vscode-menu-selectionForeground: #bfbfbf; --vscode-menu-selectionBackground: rgba(57, 148, 188, 0.15); --vscode-menu-selectionBorder: #3994bc; --vscode-menu-separatorBackground: #2a2b2c; --vscode-quickInput-background: #202122; --vscode-quickInput-foreground: #bfbfbf; --vscode-quickInputTitle-background: #202122; --vscode-pickerGroup-foreground: #bfbfbf; --vscode-pickerGroup-border: #2a2b2c; --vscode-quickInputList-focusForeground: #ffffff; --vscode-quickInputList-focusIconForeground: #ffffff; --vscode-quickInputList-focusBackground: #297aa0; --vscode-quickInputList-focusHighlightForeground: #ffffff; --vscode-search-resultsInfoForeground: rgba(191, 191, 191, 0.65); --vscode-searchEditor-findMatchBackground: rgba(39, 103, 130, 0.33); --vscode-editor-lineHighlightBackground: #242526; --vscode-editor-inactiveLineHighlightBackground: #242526; --vscode-editor-lineHighlightBorder: #282828; --vscode-editor-rangeHighlightBackground: rgba(255, 255, 255, 0.07); --vscode-editor-symbolHighlightBackground: rgba(39, 103, 130, 0.5); --vscode-editorCursor-foreground: #bbbebf; --vscode-editorMultiCursor-primary\.foreground: #bbbebf; --vscode-editorMultiCursor-secondary\.foreground: #bbbebf; --vscode-editorWhitespace-foreground: rgba(140, 140, 140, 0.3); --vscode-editorWordWrapIndicator-foreground: rgba(140, 140, 140, 0.3); --vscode-editorLineNumber-foreground: #858889; --vscode-editorIndentGuide-background: rgba(140, 140, 140, 0.3); --vscode-editorIndentGuide-activeBackground: rgba(140, 140, 140, 0.3); --vscode-editorIndentGuide-background1: rgba(131, 132, 133, 0.3); --vscode-editorIndentGuide-background2: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-background3: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-background4: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-background5: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-background6: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-activeBackground1: #838485; --vscode-editorIndentGuide-activeBackground2: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-activeBackground3: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-activeBackground4: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-activeBackground5: rgba(0, 0, 0, 0); --vscode-editorIndentGuide-activeBackground6: rgba(0, 0, 0, 0); --vscode-editorActiveLineNumber-foreground: #c6c6c6; --vscode-editorLineNumber-activeForeground: #bbbebf; --vscode-editorRuler-foreground: #848484; --vscode-editorCodeLens-foreground: #8c8c8c; --vscode-editorBracketMatch-background: rgba(57, 148, 188, 0.33); --vscode-editorBracketMatch-border: #2a2b2c; --vscode-editorOverviewRuler-border: #2a2b2c; --vscode-editorGutter-background: #121314; --vscode-editorUnnecessaryCode-opacity: rgba(0, 0, 0, 0.67); --vscode-editorGhostText-foreground: rgba(255, 255, 255, 0.34); --vscode-editorOverviewRuler-rangeHighlightForeground: rgba(0, 122, 204, 0.6); --vscode-editorOverviewRuler-errorForeground: #f48771; --vscode-editorOverviewRuler-warningForeground: #e5ba7d; --vscode-editorOverviewRuler-infoForeground: #59a4f9; --vscode-editorBracketHighlight-foreground1: #ffd700; --vscode-editorBracketHighlight-foreground2: #da70d6; --vscode-editorBracketHighlight-foreground3: #179fff; --vscode-editorBracketHighlight-foreground4: rgba(0, 0, 0, 0); --vscode-editorBracketHighlight-foreground5: rgba(0, 0, 0, 0); --vscode-editorBracketHighlight-foreground6: rgba(0, 0, 0, 0); --vscode-editorBracketHighlight-unexpectedBracket\.foreground: rgba(255, 18, 18, 0.8); --vscode-editorBracketPairGuide-background1: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-background2: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-background3: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-background4: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-background5: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-background6: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-activeBackground1: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-activeBackground2: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-activeBackground3: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-activeBackground4: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-activeBackground5: rgba(0, 0, 0, 0); --vscode-editorBracketPairGuide-activeBackground6: rgba(0, 0, 0, 0); --vscode-editorUnicodeHighlight-border: #cca700; --vscode-diffEditor-move\.border: rgba(139, 139, 139, 0.61); --vscode-diffEditor-moveActive\.border: #ffa500; --vscode-diffEditor-unchangedRegionShadow: #000000; --vscode-editorOverviewRuler-bracketMatchForeground: #a0a0a0; --vscode-actionBar-toggledBackground: #383a49; --vscode-symbolIcon-arrayForeground: #bfbfbf; --vscode-symbolIcon-booleanForeground: #bfbfbf; --vscode-symbolIcon-classForeground: #ee9d28; --vscode-symbolIcon-colorForeground: #bfbfbf; --vscode-symbolIcon-constantForeground: #bfbfbf; --vscode-symbolIcon-constructorForeground: #b180d7; --vscode-symbolIcon-enumeratorForeground: #ee9d28; --vscode-symbolIcon-enumeratorMemberForeground: #75beff; --vscode-symbolIcon-eventForeground: #ee9d28; --vscode-symbolIcon-fieldForeground: #75beff; --vscode-symbolIcon-fileForeground: #bfbfbf; --vscode-symbolIcon-folderForeground: #bfbfbf; --vscode-symbolIcon-functionForeground: #b180d7; --vscode-symbolIcon-interfaceForeground: #75beff; --vscode-symbolIcon-keyForeground: #bfbfbf; --vscode-symbolIcon-keywordForeground: #bfbfbf; --vscode-symbolIcon-methodForeground: #b180d7; --vscode-symbolIcon-moduleForeground: #bfbfbf; --vscode-symbolIcon-namespaceForeground: #bfbfbf; --vscode-symbolIcon-nullForeground: #bfbfbf; --vscode-symbolIcon-numberForeground: #bfbfbf; --vscode-symbolIcon-objectForeground: #bfbfbf; --vscode-symbolIcon-operatorForeground: #bfbfbf; --vscode-symbolIcon-packageForeground: #bfbfbf; --vscode-symbolIcon-propertyForeground: #bfbfbf; --vscode-symbolIcon-referenceForeground: #bfbfbf; --vscode-symbolIcon-snippetForeground: #bfbfbf; --vscode-symbolIcon-stringForeground: #bfbfbf; --vscode-symbolIcon-structForeground: #bfbfbf; --vscode-symbolIcon-textForeground: #bfbfbf; --vscode-symbolIcon-typeParameterForeground: #bfbfbf; --vscode-symbolIcon-unitForeground: #bfbfbf; --vscode-symbolIcon-variableForeground: #75beff; --vscode-peekViewTitle-background: #242526; --vscode-peekViewTitleLabel-foreground: #bfbfbf; --vscode-peekViewTitleDescription-foreground: #8c8c8c; --vscode-peekView-border: #2a2b2c; --vscode-peekViewResult-background: #191a1b; --vscode-peekViewResult-lineForeground: #8c8c8c; --vscode-peekViewResult-fileForeground: #bfbfbf; --vscode-peekViewResult-selectionBackground: rgba(57, 148, 188, 0.15); --vscode-peekViewResult-selectionForeground: #bfbfbf; --vscode-peekViewEditor-background: #191a1b; --vscode-peekViewEditorGutter-background: #191a1b; --vscode-peekViewEditorStickyScroll-background: #191a1b; --vscode-peekViewEditorStickyScrollGutter-background: #191a1b; --vscode-peekViewResult-matchHighlightBackground: rgba(57, 148, 188, 0.2); --vscode-peekViewEditor-matchHighlightBackground: rgba(57, 148, 188, 0.2); --vscode-editor-foldBackground: rgba(39, 103, 130, 0.26); --vscode-editor-foldPlaceholderForeground: #808080; --vscode-editorGutter-foldingControlForeground: #8c8c8c; --vscode-editorMarkerNavigationError-background: #f14c4c; --vscode-editorMarkerNavigationError-headerBackground: rgba(241, 76, 76, 0.1); --vscode-editorMarkerNavigationWarning-background: #cca700; --vscode-editorMarkerNavigationWarning-headerBackground: rgba(204, 167, 0, 0.1); --vscode-editorMarkerNavigationInfo-background: #59a4f9; --vscode-editorMarkerNavigationInfo-headerBackground: rgba(89, 164, 249, 0.1); --vscode-editorMarkerNavigation-background: #121314; --vscode-editorSuggestWidget-background: #202122; --vscode-editorSuggestWidget-border: #2a2b2c; --vscode-editorSuggestWidget-foreground: #bfbfbf; --vscode-editorSuggestWidget-selectedForeground: #ffffff; --vscode-editorSuggestWidget-selectedIconForeground: #ffffff; --vscode-editorSuggestWidget-selectedBackground: rgba(255, 255, 255, 0.15); --vscode-editorSuggestWidget-focusOutline: rgba(57, 148, 188, 0.7); --vscode-editorSuggestWidget-highlightForeground: #bfbfbf; --vscode-editorSuggestWidget-focusHighlightForeground: #48a0c7; --vscode-editorSuggestWidgetStatus-foreground: rgba(191, 191, 191, 0.5); --vscode-inlineEdit-originalBackground: rgba(244, 112, 103, 0.06); --vscode-inlineEdit-modifiedBackground: rgba(87, 171, 90, 0.09); --vscode-inlineEdit-originalChangedLineBackground: rgba(244, 112, 103, 0.24); --vscode-inlineEdit-originalChangedTextBackground: rgba(244, 112, 103, 0.24); --vscode-inlineEdit-modifiedChangedLineBackground: rgba(52, 125, 57, 0.1); --vscode-inlineEdit-modifiedChangedTextBackground: rgba(87, 171, 90, 0.21); --vscode-inlineEdit-gutterIndicator\.primaryForeground: #ffffff; --vscode-inlineEdit-gutterIndicator\.primaryBorder: #297aa0; --vscode-inlineEdit-gutterIndicator\.primaryBackground: rgba(41, 122, 160, 0.4); --vscode-inlineEdit-gutterIndicator\.secondaryForeground: #bfbfbf; --vscode-inlineEdit-gutterIndicator\.secondaryBorder: #2a2b2c; --vscode-inlineEdit-gutterIndicator\.secondaryBackground: #202122; --vscode-inlineEdit-gutterIndicator\.successfulForeground: #ffffff; --vscode-inlineEdit-gutterIndicator\.successfulBorder: #297aa0; --vscode-inlineEdit-gutterIndicator\.successfulBackground: #297aa0; --vscode-inlineEdit-gutterIndicator\.background: rgba(25, 26, 27, 0.5); --vscode-inlineEdit-originalBorder: rgba(244, 112, 103, 0.3); --vscode-inlineEdit-modifiedBorder: rgba(87, 171, 90, 0.3); --vscode-inlineEdit-tabWillAcceptModifiedBorder: rgba(87, 171, 90, 0.3); --vscode-inlineEdit-tabWillAcceptOriginalBorder: rgba(244, 112, 103, 0.3); --vscode-editor-linkedEditingBackground: rgba(255, 0, 0, 0.3); --vscode-editor-wordHighlightBackground: rgba(39, 103, 130, 0.31); --vscode-editor-wordHighlightStrongBackground: rgba(39, 103, 130, 0.5); --vscode-editor-wordHighlightTextBackground: rgba(39, 103, 130, 0.31); --vscode-editorOverviewRuler-wordHighlightForeground: rgba(160, 160, 160, 0.8); --vscode-editorOverviewRuler-wordHighlightStrongForeground: rgba(192, 160, 192, 0.8); --vscode-editorOverviewRuler-wordHighlightTextForeground: rgba(160, 160, 160, 0.8); --vscode-editorHoverWidget-highlightForeground: #48a0c7; --vscode-editor-placeholder\.foreground: rgba(255, 255, 255, 0.34); --vscode-tab-activeBackground: #121314; --vscode-tab-unfocusedActiveBackground: #121314; --vscode-tab-inactiveBackground: #191a1b; --vscode-tab-unfocusedInactiveBackground: #191a1b; --vscode-tab-activeForeground: #bfbfbf; --vscode-tab-inactiveForeground: #8c8c8c; --vscode-tab-unfocusedActiveForeground: #8c8c8c; --vscode-tab-unfocusedInactiveForeground: #444444; --vscode-tab-hoverBackground: #121314; --vscode-tab-unfocusedHoverBackground: #1f1f1f; --vscode-tab-hoverForeground: #bfbfbf; --vscode-tab-unfocusedHoverForeground: rgba(191, 191, 191, 0.5); --vscode-tab-border: #2a2b2c; --vscode-tab-divider: #2a2b2c; --vscode-tab-lastPinnedBorder: #2a2b2c; --vscode-tab-activeBorder: #121314; --vscode-tab-unfocusedActiveBorder: #1f1f1f; --vscode-tab-activeBorderTop: #3994bc; --vscode-tab-unfocusedActiveBorderTop: #2b2b2b; --vscode-tab-selectedBorderTop: #6caddf; --vscode-tab-selectedBackground: #37373d; --vscode-tab-selectedForeground: #ffffff; --vscode-tab-dragAndDropBorder: #bfbfbf; --vscode-tab-activeModifiedBorder: #3399cc; --vscode-tab-inactiveModifiedBorder: rgba(51, 153, 204, 0.5); --vscode-tab-unfocusedActiveModifiedBorder: rgba(51, 153, 204, 0.5); --vscode-tab-unfocusedInactiveModifiedBorder: rgba(51, 153, 204, 0.25); --vscode-editorPane-background: #121314; --vscode-editorGroupHeader-tabsBackground: #191a1b; --vscode-editorGroupHeader-connectedTabsBackground: #202122; --vscode-editorGroupHeader-tabsBorder: #2a2b2c; --vscode-editorGroupHeader-noTabsBackground: #121314; --vscode-editorGroup-border: rgba(255, 255, 255, 0.09); --vscode-editorGroup-dropBackground: rgba(83, 89, 93, 0.5); --vscode-editorGroup-dropIntoPromptForeground: #bfbfbf; --vscode-editorGroup-dropIntoPromptBackground: #202122; --vscode-sideBySideEditor-horizontalBorder: rgba(255, 255, 255, 0.09); --vscode-sideBySideEditor-verticalBorder: rgba(255, 255, 255, 0.09); --vscode-banner-background: rgba(255, 255, 255, 0.13); --vscode-banner-foreground: #ededed; --vscode-banner-iconForeground: #59a4f9; --vscode-statusBar-foreground: #8c8c8c; --vscode-statusBar-noFolderForeground: #8c8c8c; --vscode-statusBar-background: #191a1b; --vscode-statusBar-inactiveBackground: #121314; --vscode-statusBar-noFolderBackground: #191a1b; --vscode-statusBar-border: #2a2b2c; --vscode-statusBar-focusBorder: rgba(57, 148, 188, 0.7); --vscode-statusBar-noFolderBorder: #2a2b2c; --vscode-statusBarItem-activeBackground: #4b4c4d; --vscode-statusBarItem-focusBorder: rgba(57, 148, 188, 0.7); --vscode-statusBarItem-hoverBackground: #323233; --vscode-statusBarItem-hoverForeground: #ffffff; --vscode-statusBarItem-compactHoverBackground: rgba(255, 255, 255, 0.12); --vscode-statusBarItem-prominentForeground: #ffffff; --vscode-statusBarItem-prominentBackground: #3994bc; --vscode-statusBarItem-prominentHoverForeground: #ffffff; --vscode-statusBarItem-prominentHoverBackground: #3994bc; --vscode-statusBarItem-errorBackground: #c72e0f; --vscode-statusBarItem-errorForeground: #ffffff; --vscode-statusBarItem-errorHoverForeground: #ffffff; --vscode-statusBarItem-errorHoverBackground: #323233; --vscode-statusBarItem-warningBackground: #7a6400; --vscode-statusBarItem-warningForeground: #ffffff; --vscode-statusBarItem-warningHoverForeground: #ffffff; --vscode-statusBarItem-warningHoverBackground: #323233; --vscode-activityBar-background: #191a1b; --vscode-activityBar-foreground: #bfbfbf; --vscode-activityBar-inactiveForeground: #8c8c8c; --vscode-activityBar-border: #2a2b2c; --vscode-activityBar-activeBorder: #bfbfbf; --vscode-activityBar-activeFocusBorder: rgba(57, 148, 188, 0.7); --vscode-activityBar-activeBackground: #313233; --vscode-activityBar-dropBorder: #bfbfbf; --vscode-activityBarBadge-background: #307e9f; --vscode-activityBarBadge-foreground: #ffffff; --vscode-activityBarTop-foreground: #e7e7e7; --vscode-activityBarTop-activeBorder: #bfbfbf; --vscode-activityBarTop-inactiveForeground: rgba(231, 231, 231, 0.6); --vscode-activityBarTop-dropBorder: #e7e7e7; --vscode-panel-background: #191a1b; --vscode-panel-border: #2a2b2c; --vscode-panelTitle-activeForeground: #bfbfbf; --vscode-panelTitle-inactiveForeground: #8c8c8c; --vscode-panelTitle-activeBorder: #3994bc; --vscode-panelTitleBadge-background: #307e9f; --vscode-panelTitleBadge-foreground: #ffffff; --vscode-panelInput-border: #2b2b2b; --vscode-panel-dropBorder: #bfbfbf; --vscode-panelSection-dropBackground: rgba(83, 89, 93, 0.5); --vscode-panelSectionHeader-background: rgba(128, 128, 128, 0.2); --vscode-panelSectionHeader-border: #2a2b2c; --vscode-panelSection-border: #2a2b2c; --vscode-panelStickyScroll-background: #191a1b; --vscode-panelStickyScroll-shadow: rgba(25, 27, 29, 0.3); --vscode-browser-border: rgba(0, 0, 0, 0); --vscode-profileBadge-background: #4d4d4d; --vscode-profileBadge-foreground: #ffffff; --vscode-statusBarItem-remoteBackground: #0078d4; --vscode-statusBarItem-remoteForeground: #ffffff; --vscode-statusBarItem-remoteHoverForeground: #ffffff; --vscode-statusBarItem-remoteHoverBackground: #323233; --vscode-statusBarItem-offlineBackground: #6c1717; --vscode-statusBarItem-offlineForeground: #ffffff; --vscode-statusBarItem-offlineHoverForeground: #ffffff; --vscode-statusBarItem-offlineHoverBackground: #323233; --vscode-extensionBadge-remoteBackground: #307e9f; --vscode-extensionBadge-remoteForeground: #ffffff; --vscode-sideBar-background: #191a1b; --vscode-sideBar-foreground: #bfbfbf; --vscode-sideBar-border: #2a2b2c; --vscode-sideBarTitle-background: #191a1b; --vscode-sideBarTitle-foreground: #bfbfbf; --vscode-sideBar-dropBackground: rgba(83, 89, 93, 0.5); --vscode-sideBarSectionHeader-background: #191a1b; --vscode-sideBarSectionHeader-foreground: #bfbfbf; --vscode-sideBarSectionHeader-border: #2a2b2c; --vscode-sideBarActivityBarTop-border: #2a2b2c; --vscode-sideBarStickyScroll-background: #191a1b; --vscode-sideBarStickyScroll-shadow: rgba(25, 27, 29, 0.3); --vscode-surface-background: #191a1b; --vscode-surface-foreground: #bfbfbf; --vscode-surface-border: #2a2b2c; --vscode-editor-border: #2a2b2c; --vscode-modernPanel-border: #2a2b2c; --vscode-modernSash-gripForeground: rgba(191, 191, 191, 0.4); --vscode-modernTab-activeBackground: #2c2d2e; --vscode-modernTab-activeForeground: #ededed; --vscode-modernTab-hoverBackground: rgba(255, 255, 255, 0.08); --vscode-modernTab-hoverForeground: #bfbfbf; --vscode-modernEditorTab-activeBackground: #2c2d2e; --vscode-modernEditorTab-activeActionBackground: #2c2d2e; --vscode-modernEditorTab-activeForeground: #ededed; --vscode-modernEditorTab-inactiveBackground: rgba(0, 0, 0, 0); --vscode-modernEditorTab-hoverBackground: rgba(255, 255, 255, 0.08); --vscode-modernEditorTab-hoverActionBackground: #242526; --vscode-modernEditorTab-hoverForeground: #bfbfbf; --vscode-modernEditorTab-activeHoverBackground: rgba(255, 255, 255, 0.08); --vscode-modernEditorTab-activeHoverActionBackground: #242526; --vscode-modernEditorTab-selectedActionBackground: #37373d; --vscode-modernActivityBar-background: #191a1b; --vscode-modernActivityBar-inactiveBackground: #191a1b; --vscode-modernActivityBarItem-activeBackground: rgba(255, 255, 255, 0.13); --vscode-modernActivityBarItem-activeForeground: #ededed; --vscode-modernActivityBarItem-hoverBackground: rgba(255, 255, 255, 0.07); --vscode-modernActivityBarItem-hoverForeground: #bfbfbf; --vscode-modernActivityBar-border: #252526; --vscode-titleBar-activeForeground: #8c8c8c; --vscode-titleBar-inactiveForeground: #8c8c8c; --vscode-titleBar-activeBackground: #191a1b; --vscode-titleBar-inactiveBackground: #121314; --vscode-modernUI-shellBackground: #191a1b; --vscode-modernUI-inactiveShellBackground: #121314; --vscode-titleBar-border: #2a2b2c; --vscode-menubar-selectionForeground: #bfbfbf; --vscode-menubar-selectionBackground: #242526; --vscode-commandCenter-foreground: #bfbfbf; --vscode-commandCenter-activeForeground: #bfbfbf; --vscode-commandCenter-inactiveForeground: #8c8c8c; --vscode-commandCenter-background: #191a1b; --vscode-commandCenter-activeBackground: rgba(255, 255, 255, 0.06); --vscode-commandCenter-border: #2e3031; --vscode-commandCenter-activeBorder: #333536; --vscode-commandCenter-inactiveBorder: rgba(140, 140, 140, 0.25); --vscode-notificationCenter-border: #2a2b2c; --vscode-notificationToast-border: #2a2b2c; --vscode-notifications-foreground: #bfbfbf; --vscode-notifications-background: #202122; --vscode-notificationLink-foreground: #3a94bc; --vscode-notificationCenterHeader-foreground: #bfbfbf; --vscode-notificationCenterHeader-background: #242526; --vscode-notifications-border: #2a2b2c; --vscode-notificationsErrorIcon-foreground: #f48771; --vscode-notificationsWarningIcon-foreground: #cca700; --vscode-notificationsInfoIcon-foreground: #3a94bc; --vscode-agentSessionReadIndicator-foreground: rgba(191, 191, 191, 0.2); --vscode-agentSessionSelectedBadge-border: rgba(237, 237, 237, 0.3); --vscode-agentSessionSelectedUnfocusedBadge-border: rgba(191, 191, 191, 0.3); --vscode-editorGutter-modifiedBackground: #0078d4; --vscode-editorGutter-modifiedSecondaryBackground: #003c6a; --vscode-editorGutter-addedBackground: #72c892; --vscode-editorGutter-addedSecondaryBackground: #2c7145; --vscode-editorGutter-deletedBackground: #f28772; --vscode-editorGutter-deletedSecondaryBackground: #c43012; --vscode-minimapGutter-modifiedBackground: #0078d4; --vscode-minimapGutter-addedBackground: #72c892; --vscode-minimapGutter-deletedBackground: #f28772; --vscode-editorOverviewRuler-modifiedForeground: #6ab890; --vscode-editorOverviewRuler-addedForeground: #73c991; --vscode-editorOverviewRuler-deletedForeground: #f48771; --vscode-editorGutter-itemGlyphForeground: #bbbebf; --vscode-editorGutter-itemBackground: #2c2d2e; --vscode-terminal-background: #191a1b; --vscode-terminal-foreground: #cccccc; --vscode-terminalCursor-foreground: #bfbfbf; --vscode-terminalCursor-background: #191a1b; --vscode-terminal-selectionBackground: rgba(57, 148, 188, 0.2); --vscode-terminal-inactiveSelectionBackground: #3a3d41; --vscode-terminalCommandDecoration-defaultBackground: rgba(255, 255, 255, 0.25); --vscode-terminalCommandDecoration-successBackground: #1b81a8; --vscode-terminalCommandDecoration-errorBackground: #f14c4c; --vscode-terminalOverviewRuler-cursorForeground: rgba(160, 160, 160, 0.8); --vscode-terminal-border: #2a2b2c; --vscode-terminalOverviewRuler-border: #2a2b2c; --vscode-terminal-findMatchBackground: rgba(39, 103, 130, 0.56); --vscode-terminal-hoverHighlightBackground: rgba(255, 255, 255, 0.04); --vscode-terminal-findMatchHighlightBackground: rgba(39, 103, 130, 0.5); --vscode-terminalOverviewRuler-findMatchForeground: rgba(58, 148, 188, 0.6); --vscode-terminal-dropBackground: rgba(83, 89, 93, 0.5); --vscode-terminal-tab\.activeBorder: rgba(57, 148, 188, 0); --vscode-terminal-initialHintForeground: rgba(255, 255, 255, 0.34); --vscode-scmGraph-historyItemRefColor: #57a3f8; --vscode-scmGraph-historyItemRemoteRefColor: #ad80d7; --vscode-scmGraph-historyItemBaseRefColor: #ea5c00; --vscode-scmGraph-historyItemHoverDefaultLabelForeground: #bfbfbf; --vscode-scmGraph-historyItemHoverDefaultLabelBackground: #307e9f; --vscode-scmGraph-historyItemHoverLabelForeground: #191a1b; --vscode-scmGraph-historyItemHoverAdditionsForeground: #81b88b; --vscode-scmGraph-historyItemHoverDeletionsForeground: #c74e39; --vscode-scmGraph-foreground1: #ffb000; --vscode-scmGraph-foreground2: #dc267f; --vscode-scmGraph-foreground3: #994f00; --vscode-scmGraph-foreground4: #40b0a6; --vscode-scmGraph-foreground5: #b66dff; --vscode-commentsView-resolvedIcon: #555555; --vscode-commentsView-unresolvedIcon: rgba(57, 148, 188, 0.7); --vscode-editorCommentsWidget-replyInputBackground: #242526; --vscode-editorCommentsWidget-resolvedBorder: #555555; --vscode-editorCommentsWidget-unresolvedBorder: rgba(57, 148, 188, 0.7); --vscode-editorCommentsWidget-rangeBackground: rgba(72, 143, 174, 0.15); --vscode-editorCommentsWidget-rangeActiveBackground: rgba(72, 143, 174, 0.28); --vscode-editorGutter-commentRangeForeground: #2c2d2e; --vscode-editorOverviewRuler-commentForeground: #2c2d2e; --vscode-editorOverviewRuler-commentUnresolvedForeground: #2c2d2e; --vscode-editorOverviewRuler-commentDraftForeground: #2c2d2e; --vscode-editorGutter-commentGlyphForeground: #bbbebf; --vscode-editorGutter-commentUnresolvedGlyphForeground: #bbbebf; --vscode-editorGutter-commentDraftGlyphForeground: #bbbebf; --vscode-agentsVoice-speakingForeground: #a371f7; --vscode-agentsVoice-speakingBackground: rgba(163, 113, 247, 0.08); --vscode-agents-background: #121314; --vscode-agentsPanel-background: #191a1b; --vscode-agentsDetail-background: #121314; --vscode-agentsPanel-foreground: #bfbfbf; --vscode-agentsPanel-border: #2a2b2c; --vscode-agentsCard-border: #2a2b2c; --vscode-agentsBottomPanel-border: #2a2b2c; --vscode-agentsGradient-tintColor: #297aa0; --vscode-agentFeedbackEditorWidget-background: #222325; --vscode-agentFeedbackEditorWidget-border: rgba(191, 191, 191, 0.35); --vscode-agentFeedbackInputWidget-border: #2a2b2c; --vscode-agentsUpdateButton-downloadingBackground: rgba(41, 122, 160, 0.4); --vscode-agentsUpdateButton-downloadedBackground: rgba(41, 122, 160, 0.7); --vscode-agentsChatInput-background: #202122; --vscode-agentsChatInput-foreground: #bfbfbf; --vscode-agentsChatInput-border: #333536; --vscode-agentsChatInput-focusBorder: rgba(57, 148, 188, 0.7); --vscode-agentsChatInput-placeholderForeground: #555555; --vscode-agentsNewSessionButton-background: rgba(0, 0, 0, 0); --vscode-agentsNewSessionButton-foreground: #bfbfbf; --vscode-agentsNewSessionButton-border: #333536; --vscode-agentsNewSessionButton-hoverBackground: rgba(255, 255, 255, 0.09); --vscode-agentsBadge-background: #307e9f; --vscode-agentsBadge-foreground: #ffffff; --vscode-agentsUnreadBadge-background: #307e9f; --vscode-agentsUnreadBadge-foreground: #ffffff; --vscode-activeSessionView-background: #191a1b; --vscode-inactiveSessionView-background: #121314; --vscode-activeSessionView-foreground: #bfbfbf; --vscode-inactiveSessionView-foreground: #bfbfbf; --vscode-ports-iconRunningProcessForeground: #369432; --vscode-settings-headerForeground: #ffffff; --vscode-settings-settingsHeaderHoverForeground: rgba(255, 255, 255, 0.7); --vscode-settings-modifiedItemIndicator: rgba(187, 128, 9, 0.4); --vscode-settings-headerBorder: #2a2b2c; --vscode-settings-sashBorder: #2a2b2c; --vscode-settings-dropdownBackground: #313131; --vscode-settings-dropdownForeground: #bfbfbf; --vscode-settings-dropdownBorder: #3c3c3c; --vscode-settings-dropdownListBorder: #2a2b2c; --vscode-settings-checkboxBackground: #242526; --vscode-settings-checkboxForeground: #8c8c8c; --vscode-settings-checkboxBorder: #707070; --vscode-settings-textInputBackground: #191a1b; --vscode-settings-textInputForeground: #bfbfbf; --vscode-settings-textInputBorder: #333536; --vscode-settings-numberInputBackground: #191a1b; --vscode-settings-numberInputForeground: #bfbfbf; --vscode-settings-numberInputBorder: #333536; --vscode-settings-focusedRowBackground: rgba(255, 255, 255, 0.05); --vscode-settings-rowHoverBackground: rgba(255, 255, 255, 0.02); --vscode-settings-focusedRowBorder: rgba(57, 148, 188, 0.7); --vscode-keybindingTable-headerBackground: rgba(191, 191, 191, 0.04); --vscode-keybindingTable-rowsBackground: rgba(191, 191, 191, 0.04); --vscode-extensionButton-background: rgba(0, 0, 0, 0); --vscode-extensionButton-foreground: #cccccc; --vscode-extensionButton-hoverBackground: rgba(255, 255, 255, 0.06); --vscode-extensionButton-border: #333536; --vscode-extensionButton-separator: rgba(255, 255, 255, 0.4); --vscode-extensionButton-prominentBackground: #297aa0; --vscode-extensionButton-prominentForeground: #ffffff; --vscode-extensionButton-prominentHoverBackground: #2b7da3; --vscode-debugToolBar-background: #181818; --vscode-debugIcon-startForeground: #89d185; --vscode-notebook-cellBorderColor: #2c2d2e; --vscode-notebook-focusedEditorBorder: rgba(57, 148, 188, 0.7); --vscode-notebookStatusSuccessIcon-foreground: #89d185; --vscode-notebookEditorOverviewRuler-runningCellForeground: #89d185; --vscode-notebookStatusErrorIcon-foreground: #f48771; --vscode-notebookStatusRunningIcon-foreground: #bfbfbf; --vscode-notebook-cellToolbarSeparator: rgba(128, 128, 128, 0.35); --vscode-notebook-selectedCellBackground: #2c2d2e; --vscode-notebook-selectedCellBorder: #2c2d2e; --vscode-notebook-focusedCellBorder: rgba(57, 148, 188, 0.7); --vscode-notebook-inactiveFocusedCellBorder: #2c2d2e; --vscode-notebook-cellStatusBarItemHoverBackground: rgba(255, 255, 255, 0.15); --vscode-notebook-cellInsertionIndicator: rgba(57, 148, 188, 0.7); --vscode-notebookScrollbarSlider-background: rgba(168, 169, 170, 0.52); --vscode-notebookScrollbarSlider-hoverBackground: rgba(168, 169, 170, 0.56); --vscode-notebookScrollbarSlider-activeBackground: rgba(168, 169, 170, 0.61); --vscode-notebook-symbolHighlightBackground: rgba(255, 255, 255, 0.04); --vscode-notebook-cellEditorBackground: #191a1b; --vscode-notebook-editorBackground: #121314; --vscode-inlineChat-foreground: #bfbfbf; --vscode-inlineChat-background: #202122; --vscode-inlineChat-border: rgba(0, 0, 0, 0); --vscode-inlineChat-shadow: rgba(0, 0, 0, 0.36); --vscode-inlineChatInput-border: #2a2b2c; --vscode-inlineChatInput-focusBorder: rgba(57, 148, 188, 0.7); --vscode-inlineChatInput-placeholderForeground: #555555; --vscode-inlineChatInput-background: #191a1b; --vscode-inlineChatDiff-inserted: rgba(87, 171, 90, 0.15); --vscode-editorOverviewRuler-inlineChatInserted: rgba(87, 171, 90, 0.18); --vscode-editorMinimap-inlineChatInserted: rgba(87, 171, 90, 0.18); --vscode-inlineChatDiff-removed: rgba(244, 112, 103, 0.15); --vscode-editorOverviewRuler-inlineChatRemoved: rgba(244, 112, 103, 0.18); --vscode-agentStatusIndicator-background: #191a1b; --vscode-chat-requestBorder: rgba(255, 255, 255, 0.1); --vscode-chat-requestBackground: rgba(18, 19, 20, 0.62); --vscode-chat-statusBackground: rgba(191, 191, 191, 0.08); --vscode-chat-sessionStateIndicator\.inProgressBorder: #e0b97f; --vscode-chat-sessionStateIndicator\.unvisitedBorder: #86cf86; --vscode-chat-sessionStateIndicator\.needsInputBorder: #f48771; --vscode-chat-slashCommandBackground: rgba(38, 71, 120, 0.4); --vscode-chat-slashCommandForeground: #85b6ff; --vscode-chat-avatarBackground: #1f1f1f; --vscode-chat-avatarForeground: #bfbfbf; --vscode-chat-editedFileForeground: #e2c08d; --vscode-chat-requestCodeBorder: rgba(0, 73, 114, 0.72); --vscode-chat-requestBubbleBackground: rgba(255, 255, 255, 0.07); --vscode-chat-requestBubbleHoverBackground: rgba(255, 255, 255, 0.13); --vscode-chat-checkpointSeparator: #585858; --vscode-chat-linesAddedForeground: #54b054; --vscode-chat-linesRemovedForeground: #fc6a6a; --vscode-chat-findMatchHighlightBackground: rgba(39, 103, 130, 0.5); --vscode-chat-findMatchBackground: #276782; --vscode-chat-thinkingShimmer: #ffffff; --vscode-chat-workingProgressStableIconForeground: #007acc; --vscode-chat-workingProgressInsidersIconForeground: #24bfa5; --vscode-chat-inputWorkingBorderColor1: #297aa0; --vscode-chat-inputWorkingBorderColor2: #143d50; --vscode-chat-inputWorkingBorderColor3: #59add4; --vscode-chat-voiceGlowBaseColor: rgba(57, 148, 188, 0.7); --vscode-chat-dictationActiveMicGlow: rgba(57, 148, 188, 0.7); --vscode-extensionIcon-verifiedForeground: #48a0c7; --vscode-extensionIcon-starForeground: #ff8e00; --vscode-extensionIcon-preReleaseForeground: #1d9271; --vscode-extensionIcon-sponsorForeground: #d758b3; --vscode-extensionIcon-privateForeground: rgba(255, 255, 255, 0.38); --vscode-simpleFindWidget-sashBorder: #454545; --vscode-debugExceptionWidget-border: #a31515; --vscode-debugExceptionWidget-background: #420b0d; --vscode-editor-inlineValuesForeground: rgba(255, 255, 255, 0.5); --vscode-editor-inlineValuesBackground: rgba(255, 200, 0, 0.2); --vscode-debugIcon-breakpointForeground: #e51400; --vscode-debugIcon-breakpointDisabledForeground: #848484; --vscode-debugIcon-breakpointUnverifiedForeground: #848484; --vscode-debugIcon-breakpointCurrentStackframeForeground: #ffcc00; --vscode-debugIcon-breakpointStackframeForeground: #89d185; --vscode-editor-stackFrameHighlightBackground: rgba(255, 255, 0, 0.2); --vscode-editor-focusedStackFrameHighlightBackground: rgba(122, 189, 122, 0.3); --vscode-multiDiffEditor-headerBackground: #262626; --vscode-multiDiffEditor-background: #121314; --vscode-multiDiffEditor-border: #2a2b2c; --vscode-chat-mcpCompatibilityWarningForeground: #cca700; --vscode-minimap-chatEditHighlight: rgba(18, 19, 20, 0.6); --vscode-mcpIcon-starForeground: #ff8e00; --vscode-interactive-activeCodeBorder: #2a2b2c; --vscode-interactive-inactiveCodeBorder: #2c2d2e; --vscode-testing-iconFailed: #f48771; --vscode-testing-iconErrored: #f48771; --vscode-testing-iconPassed: #73c991; --vscode-testing-runAction: #73c991; --vscode-testing-iconQueued: #e5ba7d; --vscode-testing-iconUnset: #848484; --vscode-testing-iconSkipped: #848484; --vscode-testing-peekBorder: #f14c4c; --vscode-testing-messagePeekBorder: #59a4f9; --vscode-testing-peekHeaderBackground: rgba(241, 76, 76, 0.1); --vscode-testing-messagePeekHeaderBackground: rgba(89, 164, 249, 0.1); --vscode-testing-coveredBackground: rgba(87, 171, 90, 0.3); --vscode-testing-coveredBorder: rgba(87, 171, 90, 0.23); --vscode-testing-coveredGutterBackground: rgba(87, 171, 90, 0.18); --vscode-testing-uncoveredBranchBackground: #9a4b46; --vscode-testing-uncoveredBackground: rgba(244, 112, 103, 0.3); --vscode-testing-uncoveredBorder: rgba(244, 112, 103, 0.23); --vscode-testing-uncoveredGutterBackground: rgba(244, 112, 103, 0.45); --vscode-testing-coveredMinimapBackground: rgba(87, 171, 90, 0.18); --vscode-testing-uncoveredMinimapBackground: rgba(244, 112, 103, 0.45); --vscode-testing-coverCountBadgeBackground: #307e9f; --vscode-testing-coverCountBadgeForeground: #ffffff; --vscode-testing-message\.error\.badgeBackground: #f48771; --vscode-testing-message\.error\.badgeBorder: #f48771; --vscode-testing-message\.error\.badgeForeground: #ffffff; --vscode-testing-message\.info\.decorationForeground: rgba(187, 190, 191, 0.5); --vscode-testing-iconErrored\.retired: rgba(244, 135, 113, 0.7); --vscode-testing-iconFailed\.retired: rgba(244, 135, 113, 0.7); --vscode-testing-iconPassed\.retired: rgba(115, 201, 145, 0.7); --vscode-testing-iconQueued\.retired: rgba(229, 186, 125, 0.7); --vscode-testing-iconUnset\.retired: rgba(132, 132, 132, 0.7); --vscode-testing-iconSkipped\.retired: rgba(132, 132, 132, 0.7); --vscode-searchEditor-textInputBorder: #333536; --vscode-statusBar-debuggingBackground: #3994bc; --vscode-statusBar-debuggingForeground: #ffffff; --vscode-statusBar-debuggingBorder: #2a2b2c; --vscode-commandCenter-debuggingBackground: rgba(57, 148, 188, 0.26); --vscode-debugTokenExpression-name: #c586c0; --vscode-debugTokenExpression-type: #4a90e2; --vscode-debugTokenExpression-value: rgba(204, 204, 204, 0.6); --vscode-debugTokenExpression-string: #ce9178; --vscode-debugTokenExpression-boolean: #4e94ce; --vscode-debugTokenExpression-number: #b5cea8; --vscode-debugTokenExpression-error: #f48771; --vscode-debugView-exceptionLabelForeground: #bfbfbf; --vscode-debugView-exceptionLabelBackground: #6c2022; --vscode-debugView-stateLabelForeground: #bfbfbf; --vscode-debugView-stateLabelBackground: rgba(136, 136, 136, 0.27); --vscode-debugView-valueChangedHighlight: #569cd6; --vscode-debugConsole-infoForeground: #59a4f9; --vscode-debugConsole-warningForeground: #cca700; --vscode-debugConsole-errorForeground: #f48771; --vscode-debugConsole-sourceForeground: #bfbfbf; --vscode-debugConsoleInputIcon-foreground: #bfbfbf; --vscode-debugIcon-pauseForeground: #75beff; --vscode-debugIcon-stopForeground: #f48771; --vscode-debugIcon-disconnectForeground: #f48771; --vscode-debugIcon-restartForeground: #89d185; --vscode-debugIcon-stepOverForeground: #75beff; --vscode-debugIcon-stepIntoForeground: #75beff; --vscode-debugIcon-stepOutForeground: #75beff; --vscode-debugIcon-continueForeground: #75beff; --vscode-debugIcon-stepBackForeground: #75beff; --vscode-mergeEditor-change\.background: rgba(155, 185, 85, 0.2); --vscode-mergeEditor-change\.word\.background: rgba(156, 204, 44, 0.2); --vscode-mergeEditor-changeBase\.background: #4b1818; --vscode-mergeEditor-changeBase\.word\.background: #6f1313; --vscode-mergeEditor-conflict\.unhandledUnfocused\.border: rgba(255, 166, 0, 0.48); --vscode-mergeEditor-conflict\.unhandledFocused\.border: #ffa600; --vscode-mergeEditor-conflict\.handledUnfocused\.border: rgba(134, 134, 134, 0.29); --vscode-mergeEditor-conflict\.handledFocused\.border: rgba(193, 193, 193, 0.8); --vscode-mergeEditor-conflict\.handled\.minimapOverViewRuler: rgba(173, 172, 168, 0.93); --vscode-mergeEditor-conflict\.unhandled\.minimapOverViewRuler: #fcba03; --vscode-mergeEditor-conflictingLines\.background: rgba(255, 234, 0, 0.28); --vscode-mergeEditor-conflict\.input1\.background: rgba(64, 200, 174, 0.2); --vscode-mergeEditor-conflict\.input2\.background: rgba(64, 166, 255, 0.2); --vscode-terminal-ansiBlack: #000000; --vscode-terminal-ansiRed: #cd3131; --vscode-terminal-ansiGreen: #0dbc79; --vscode-terminal-ansiYellow: #e5e510; --vscode-terminal-ansiBlue: #2472c8; --vscode-terminal-ansiMagenta: #bc3fbc; --vscode-terminal-ansiCyan: #11a8cd; --vscode-terminal-ansiWhite: #e5e5e5; --vscode-terminal-ansiBrightBlack: #666666; --vscode-terminal-ansiBrightRed: #f14c4c; --vscode-terminal-ansiBrightGreen: #23d18b; --vscode-terminal-ansiBrightYellow: #f5f543; --vscode-terminal-ansiBrightBlue: #3b8eea; --vscode-terminal-ansiBrightMagenta: #d670d6; --vscode-terminal-ansiBrightCyan: #29b8db; --vscode-terminal-ansiBrightWhite: #e5e5e5; --vscode-terminalStickyScrollHover-background: #2a2d2e; --vscode-terminalCommandGuide-foreground: #2c2d2e; --vscode-terminalSymbolIcon-flagForeground: #ee9d28; --vscode-terminalSymbolIcon-aliasForeground: #b180d7; --vscode-terminalSymbolIcon-optionValueForeground: #75beff; --vscode-terminalSymbolIcon-methodForeground: #b180d7; --vscode-terminalSymbolIcon-argumentForeground: #75beff; --vscode-terminalSymbolIcon-optionForeground: #ee9d28; --vscode-terminalSymbolIcon-fileForeground: #bfbfbf; --vscode-terminalSymbolIcon-folderForeground: #bfbfbf; --vscode-terminalSymbolIcon-commitForeground: #bfbfbf; --vscode-terminalSymbolIcon-branchForeground: #bfbfbf; --vscode-terminalSymbolIcon-tagForeground: #bfbfbf; --vscode-terminalSymbolIcon-stashForeground: #bfbfbf; --vscode-terminalSymbolIcon-remoteForeground: #bfbfbf; --vscode-terminalSymbolIcon-pullRequestForeground: #bfbfbf; --vscode-terminalSymbolIcon-pullRequestDoneForeground: #bfbfbf; --vscode-terminalSymbolIcon-symbolicLinkFileForeground: #bfbfbf; --vscode-terminalSymbolIcon-symbolicLinkFolderForeground: #bfbfbf; --vscode-terminalSymbolIcon-symbolText: #bfbfbf; --vscode-markdownAlert-note\.foreground: #59a4f9; --vscode-markdownAlert-tip\.foreground: #86cf86; --vscode-markdownAlert-important\.foreground: #ad80d7; --vscode-markdownAlert-warning\.foreground: #cca700; --vscode-markdownAlert-caution\.foreground: #f14c4c; --vscode-welcomePage-tileBackground: #2b2b2b; --vscode-welcomePage-tileHoverBackground: #262829; --vscode-welcomePage-tileBorder: rgba(255, 255, 255, 0.1); --vscode-welcomePage-progress\.background: #191a1b; --vscode-welcomePage-progress\.foreground: #0078d4; --vscode-walkthrough-stepTitle\.foreground: #ffffff; --vscode-walkThrough-embeddedEditorBackground: rgba(0, 0, 0, 0.4); --vscode-profiles-sashBorder: #2a2b2c; --vscode-gitDecoration-addedResourceForeground: #73c991; --vscode-gitDecoration-modifiedResourceForeground: #e5ba7d; --vscode-gitDecoration-deletedResourceForeground: #f48771; --vscode-gitDecoration-renamedResourceForeground: #73c991; --vscode-gitDecoration-untrackedResourceForeground: #73c991; --vscode-gitDecoration-ignoredResourceForeground: #8c8c8c; --vscode-gitDecoration-stageModifiedResourceForeground: #e5ba7d; --vscode-gitDecoration-stageDeletedResourceForeground: #f48771; --vscode-gitDecoration-conflictingResourceForeground: #f48771; --vscode-gitDecoration-submoduleResourceForeground: #8db9e2; --vscode-git-blame\.editorDecorationForeground: #969696; --vscode-rainbowtrack1: #ff0000; --vscode-rainbowtrack2: #00ff00; --vscode-rainbowtrack3: #0000ff; --vscode-agents-layout-floatingPanelGap: 4px; --vscode-agents-fontSize-heading1: 26px; --vscode-agents-fontSize-heading2: 18px; --vscode-agents-fontSize-heading3: 13px; --vscode-agents-fontSize-body1: 13px; --vscode-agents-fontSize-body2: 11px; --vscode-agents-fontSize-label1: 12px; --vscode-agents-fontSize-label2: 11px; --vscode-agents-fontSize-label3: 10px; --vscode-agents-fontWeight-regular: 400; --vscode-agents-fontWeight-semiBold: 600; --vscode-bodyFontSize: 13px; --vscode-bodyFontSize-small: 12px; --vscode-bodyFontSize-xSmall: 11px; --vscode-fontSize-heading1: 26px; --vscode-fontSize-heading2: 18px; --vscode-fontSize-heading3: 13px; --vscode-fontSize-body1: 13px; --vscode-fontSize-body2: 11px; --vscode-fontSize-label1: 12px; --vscode-fontSize-label2: 11px; --vscode-fontSize-label3: 10px; --vscode-fontWeight-regular: 400; --vscode-fontWeight-semiBold: 600; --vscode-codiconFontSize: 16px; --vscode-codiconFontSize-compact: 12px; --vscode-cornerRadius-medium: 6px; --vscode-cornerRadius-xSmall: 2px; --vscode-cornerRadius-small: 4px; --vscode-cornerRadius-large: 8px; --vscode-cornerRadius-xLarge: 12px; --vscode-cornerRadius-circle: 9999px; --vscode-strokeThickness: 1px; --vscode-spacing-sizeNone: 0px; --vscode-spacing-size20: 2px; --vscode-spacing-size40: 4px; --vscode-spacing-size60: 6px; --vscode-spacing-size80: 8px; --vscode-spacing-size100: 10px; --vscode-spacing-size120: 12px; --vscode-spacing-size160: 16px; --vscode-spacing-size200: 20px; --vscode-spacing-size240: 24px; --vscode-spacing-size280: 28px; --vscode-spacing-size320: 32px; --vscode-spacing-size360: 36px; --vscode-spacing-size400: 40px; --vscode-editor-font-feature-settings: &quot;liga&quot; off, &quot;calt&quot; off;"><head><style id="_defaultStyles">
+		@layer vscode-default {
+			html {
+				scrollbar-color: var(--vscode-scrollbarSlider-background) var(--vscode-editor-background);
+			}
+
+			body {
+				overscroll-behavior-x: none;
+				background-color: transparent;
+				color: var(--vscode-editor-foreground);
+				font-family: var(--vscode-font-family);
+				font-weight: var(--vscode-font-weight);
+				font-size: var(--vscode-font-size);
+				margin: 0;
+				padding: 0 20px;
+			}
+
+			img, video {
+				max-width: 100%;
+				max-height: 100%;
+			}
+
+			a, a code {
+				color: var(--vscode-textLink-foreground);
+			}
+
+			p > a {
+				text-decoration: var(--text-link-decoration);
+			}
+
+			a:hover {
+				color: var(--vscode-textLink-activeForeground);
+			}
+
+			a:focus,
+			input:focus,
+			select:focus,
+			textarea:focus {
+				outline: 1px solid -webkit-focus-ring-color;
+				outline-offset: -1px;
+			}
+
+			code {
+				font-family: var(--monaco-monospace-font);
+				color: var(--vscode-textPreformat-foreground);
+				background-color: var(--vscode-textPreformat-background);
+				padding: 1px 3px;
+				border-radius: 4px;
+			}
+
+			pre code {
+				padding: 0;
+			}
+
+			blockquote {
+				background: var(--vscode-textBlockQuote-background);
+				border-color: var(--vscode-textBlockQuote-border);
+			}
+
+			kbd {
+				background-color: var(--vscode-keybindingLabel-background);
+				color: var(--vscode-keybindingLabel-foreground);
+				border-style: solid;
+				border-width: 1px;
+				border-radius: 3px;
+				border-color: var(--vscode-keybindingLabel-border);
+				border-bottom-color: var(--vscode-keybindingLabel-bottomBorder);
+				box-shadow: inset 0 -1px 0 var(--vscode-widget-shadow);
+				vertical-align: middle;
+				padding: 1px 3px;
+			}
+
+			::-webkit-scrollbar {
+				width: 10px;
+				height: 10px;
+			}
+
+			::-webkit-scrollbar-corner {
+				background-color: var(--vscode-editor-background);
+			}
+
+			::-webkit-scrollbar-thumb {
+				background-color: var(--vscode-scrollbarSlider-background);
+			}
+			::-webkit-scrollbar-thumb:hover {
+				background-color: var(--vscode-scrollbarSlider-hoverBackground);
+			}
+			::-webkit-scrollbar-thumb:active {
+				background-color: var(--vscode-scrollbarSlider-activeBackground);
+			}
+			::highlight(find-highlight) {
+				background-color: var(--vscode-editor-findMatchHighlightBackground);
+			}
+			::highlight(current-find-highlight) {
+				background-color: var(--vscode-editor-findMatchBackground);
+			}
+		}</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01-rust-co-ban</title>
+<style>/* Force backgrounds to render in print / PDF so the content chrome
+   (code blocks, table headers) survives, rather than being dropped. */
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+:root { color-scheme: light; }
+/* On paper the page keeps its own single color: the paper tint is a
+   screen theme, and a content-height background would end mid-page
+   next to the white A4 margins. */
+html, body { background: #FFFFFF; }
+body {
+    color: #2B2620;
+    font-family: "American Typewriter", "Courier New", serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    margin: 0;
+    padding: 48px 56px;
+    -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4, h5, h6 { font-weight: bold; line-height: 1.25; margin: 1.2em 0 0.5em; }
+h1 { font-size: 2em; }
+h2 { font-size: 1.6em; }
+h3 { font-size: 1.3em; }
+h4 { font-size: 1.1em; }
+h5 { font-size: 1em; }
+h6 { font-size: 0.9em; color: #6B635A; }
+p { margin: 0 0 0.9em; }
+a { color: #9C6B2E; }
+code, pre { font-family: "Courier New", monospace; }
+code { background: #EAE2CF; padding: 0.1em 0.3em; border-radius: 4px; font-size: 0.92em; }
+pre { background: #EAE2CF; padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+/* In export, code wraps: paper can't scroll a too-wide block, so a
+   long line would otherwise be clipped at the block's edge. */
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; font-size: 0.92em; }
+/* Syntax highlighting (highlight.js). Deliberately NOT a stock hljs
+   theme — github / monokai and the rest are bright rainbows that fight
+   the warm-paper, American-Typewriter look. Instead three quiet tones
+   taken from the page's own palette: language keywords and the
+   structural names in the warm accent, comments in muted italic,
+   strings a softer shade of the ink; numbers and everything else stay
+   plain ink. The code face is still Courier New (inherited from `pre
+   code`). Applied by md-init.js over the live DOM, so it reaches
+   preview, print, PDF and HTML export — not EPUB, which snapshots this
+   HTML before any script runs, so its code blocks stay plain. */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-literal,
+.hljs-type, .hljs-title, .hljs-section, .hljs-name, .hljs-doctag { color: #9C6B2E; }
+.hljs-comment, .hljs-quote, .hljs-meta { color: #6B635A; font-style: italic; }
+.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-char,
+.hljs-attr, .hljs-attribute, .hljs-addition { color: #4A4034; }
+.hljs-deletion { color: #6B635A; text-decoration: line-through; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+blockquote { margin: 0 0 0.9em; padding-left: 14px; border-left: 4px solid #9C6B2E; color: #6B635A; }
+hr { border: none; border-top: 1px solid rgba(43,38,32,0.16); margin: 1.4em 0; }
+/* The author's `\newpage`: a dashed rule on screen; in export / print
+   it collapses to an invisible marker where a new page starts (the
+   PDF capture splits pages at it, and paginated printing breaks). */
+.md-pagebreak { border-top: 2px dashed rgba(43,38,32,0.16); margin: 1.6em 0; }
+table { border-collapse: collapse; margin: 0 0 0.9em; }
+th, td { border: 1px solid rgba(43,38,32,0.16); padding: 6px 12px; }
+th { background: #EAE2CF; }
+.md-list { margin: 0 0 0.9em; }
+.md-item { display: flex; gap: 0.5em; margin: 0.22em 0; }
+.md-marker { color: #6B635A; min-width: 1.5em; text-align: right; }
+.md-item.done { color: #6B635A; text-decoration: line-through; }
+/* Rich blocks: diagrams and display formulas render as SVG/markup, not
+   code — drop the code-block chrome, centre them, allow horizontal
+   scroll. Inline math (.md-mathi) flows with the text. */
+.mermaid, .plantuml, .graphviz, .plot, .md-mathd {
+    background: none; padding: 6px 0; margin: 0 0 0.9em;
+    overflow-x: auto; text-align: center;
+}
+.mermaid svg, .plantuml svg, .graphviz svg, .plot svg { max-width: 100%; height: auto; }
+/* Graphviz draws in plain black on a transparent ground (md-init.js
+   asks for `bgcolor=transparent`). Recolor it to the page's ink here,
+   in CSS, rather than passing colors to the engine: these are
+   presentation attributes, which any CSS rule outranks, and leaving
+   the engine's own attributes alone keeps the layout metrics — and so
+   the label positions it computed — exactly as Graphviz intended.
+
+   An author's own `fontcolor` / `color` survives: Graphviz writes
+   those out as attributes too, so each rule is scoped to the value the
+   engine emits when nothing was asked for — text with no fill of its
+   own, and explicit black. */
+.graphviz svg text:not([fill]) { fill: #2B2620; }
+.graphviz svg text[fill="black"] { fill: #2B2620; }
+.graphviz svg [stroke="black"] { stroke: #2B2620; }
+.graphviz svg [fill="black"]:not(text) { fill: #2B2620; }
+/* Footnotes. The references are superscript numerals in the running
+   text; the notes themselves sit under a rule at the foot of the
+   document, a size down, with a back-link to where they were cited. */
+.md-fnref a { text-decoration: none; color: #9C6B2E; }
+.md-footnotes { margin-top: 2em; font-size: 0.9em; color: #6B635A; }
+.md-footnotes hr { margin: 0 0 0.8em; }
+.md-footnotes ol { margin: 0; padding-left: 1.6em; }
+.md-footnotes li { margin: 0.35em 0; }
+.md-fnback { text-decoration: none; color: #9C6B2E; }
+/* Images render at their natural size, only capped to the page width;
+   height follows so the aspect ratio never distorts. */
+img { max-width: 100%; height: auto; }
+.md-mathd .katex-display { margin: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }</style>
+
+</head>
+<body data-md-dark="0" role="document" class="vscode-dark" data-vscode-theme-kind="vscode-dark" data-vscode-theme-name="Dark 2026" data-vscode-theme-id="Dark 2026">
+<h1 id="module-01--rust-cơ-bản">Module 01 — Rust cơ bản</h1>
+<h2 id="mục-tiêu">Mục tiêu</h2>
+<p>Sau module này bạn đọc được phần lớn code trong <code>src/</code>, hiểu vì sao trình biên dịch Rust từ chối một đoạn code, và tự viết được chương trình Rust nhỏ có test.</p>
+<h2 id="1-vì-sao-lại-là-rust">1. Vì sao lại là Rust</h2>
+<p>Rust là ngôn ngữ biên dịch, nhanh ngang C/C++, nhưng kiểm tra an toàn bộ nhớ ngay lúc biên dịch mà không cần bộ thu gom rác (GC). Ba loại lỗi kinh điển của C/C++ bị chặn từ trình biên dịch:</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Use-after-free:</strong> dùng vùng nhớ đã giải phóng.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Double free:</strong> giải phóng một vùng nhớ hai lần.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Data race:</strong> hai luồng cùng ghi vào một chỗ mà không đồng bộ.</span></div></div>
+<p>Với engine suy luận, điều này quan trọng vì code vừa phải nhanh (vòng nhân ma trận chạy hàng tỷ lần), vừa quản lý nhiều bộ đệm lớn sống lâu (cache expert, KV), vừa chạy nhiều luồng. Viết bằng C++ thì nhanh nhưng dễ hỏng bộ nhớ; viết bằng Python thì an toàn nhưng chậm và khó kiểm soát RAM.</p>
+<p><strong>Dùng khi đi làm:</strong> Rust được dùng ở hạ tầng (Cloudflare, AWS Firecracker), cơ sở dữ liệu (TiKV, Materialize), công cụ AI (tokenizers của Hugging Face, candle, mistral.rs), blockchain, trình duyệt (Firefox), nhân Linux.</p>
+<h2 id="2-biến-kiểu-và-hàm">2. Biến, kiểu và hàm</h2>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">x</span> = <span class="hljs-number">5</span>;            <span class="hljs-comment">// bất biến mặc định</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">y</span> = <span class="hljs-number">10</span>;       <span class="hljs-comment">// muốn thay đổi phải ghi mut</span>
+    y += x;
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">z</span>: <span class="hljs-type">f32</span> = <span class="hljs-number">1.5</span>;     <span class="hljs-comment">// khai kiểu tường minh</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">n</span> = <span class="hljs-number">3usize</span>;       <span class="hljs-comment">// usize: số nguyên không dấu, rộng bằng con trỏ (64 bit trên máy 64 bit)</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">"{y} {z} {n}"</span>);
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">add</span>(a: <span class="hljs-type">i32</span>, b: <span class="hljs-type">i32</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">i32</span> {
+    a + b                 <span class="hljs-comment">// biểu thức cuối không có dấu ; là giá trị trả về</span>
+}</code></pre>
+<p>Các kiểu số hay gặp trong đồ án:</p>
+<table><thead><tr><th style="text-align:left">Kiểu</th><th style="text-align:left">Ý nghĩa</th><th style="text-align:left">Dùng cho</th></tr></thead><tbody><tr><td style="text-align:left"><code>u8</code> / <code>i8</code></td><td style="text-align:left">số nguyên 8 bit không dấu / có dấu</td><td style="text-align:left">byte của trọng số INT8</td></tr><tr><td style="text-align:left"><code>u16</code></td><td style="text-align:left">16 bit không dấu</td><td style="text-align:left">bit pattern của BF16</td></tr><tr><td style="text-align:left"><code>f32</code></td><td style="text-align:left">số thực 32 bit</td><td style="text-align:left">activation, KV, hệ số tỉ lệ</td></tr><tr><td style="text-align:left"><code>usize</code></td><td style="text-align:left">kích thước, chỉ số mảng</td><td style="text-align:left">số token, offset</td></tr><tr><td style="text-align:left"><code>u64</code></td><td style="text-align:left">bộ đếm lớn</td><td style="text-align:left">số byte đã đọc, số lần cache hit</td></tr></tbody></table>
+<p>Chuyển kiểu bằng <code>as</code>: <code>q as i8 as f32</code> nghĩa là đọc byte <code>u8</code> thành số có dấu <code>i8</code>, rồi đổi sang <code>f32</code>. Dòng này xuất hiện trong kernel INT8 ở <code>src/int8_expert.rs</code> (hàm <code>dot_i8_f32_scalar</code>).</p>
+<h2 id="3-ownership-luật-quan-trọng-nhất">3. Ownership: luật quan trọng nhất</h2>
+<p>Mỗi giá trị trong Rust có <strong>đúng một chủ sở hữu</strong>. Khi chủ sở hữu ra khỏi phạm vi (scope), giá trị bị giải phóng.</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">a</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];   <span class="hljs-comment">// a sở hữu vùng nhớ trên heap</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">b</span> = a;               <span class="hljs-comment">// quyền sở hữu CHUYỂN sang b (move)</span>
+    <span class="hljs-comment">// println!("{:?}", a);  // LỖI: a không còn hợp lệ</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">"{:?}"</span>, b);
+}                            <span class="hljs-comment">// b ra khỏi scope → vùng nhớ được giải phóng đúng 1 lần</span></code></pre>
+<p>Tại sao lại thiết kế như vậy? Vì nếu cả <code>a</code> và <code>b</code> cùng trỏ tới một vùng nhớ, khi cả hai ra khỏi scope thì vùng nhớ bị giải phóng hai lần. Rust chọn cách "chỉ một chủ" để luôn biết chính xác ai giải phóng.</p>
+<p>Kiểu nhỏ nằm trọn trên stack (<code>i32</code>, <code>f32</code>, <code>bool</code>, <code>usize</code>...) được <strong>copy</strong> thay vì move, vì copy rẻ:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">let</span> <span class="hljs-variable">x</span> = <span class="hljs-number">5</span>;
+<span class="hljs-keyword">let</span> <span class="hljs-variable">y</span> = x;      <span class="hljs-comment">// copy, x vẫn dùng được</span></code></pre>
+<p>Muốn nhân đôi dữ liệu trên heap thì phải gọi <code>.clone()</code> tường minh. Nhờ vậy, mọi lần sao chép tốn kém đều hiện rõ trong code.</p>
+<h2 id="4-borrowing-mượn-thay-vì-lấy">4. Borrowing: mượn thay vì lấy</h2>
+<p>Thay vì chuyển quyền sở hữu, ta có thể <strong>mượn</strong> bằng tham chiếu:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">sum</span>(values: &amp;[<span class="hljs-type">f32</span>]) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f32</span> {       <span class="hljs-comment">// &amp;[f32]: mượn chỉ đọc một dãy f32</span>
+    values.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">sum</span>()
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">scale</span>(values: &amp;<span class="hljs-keyword">mut</span> [<span class="hljs-type">f32</span>], k: <span class="hljs-type">f32</span>) { <span class="hljs-comment">// &amp;mut: mượn để ghi</span>
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">v</span> <span class="hljs-keyword">in</span> values.<span class="hljs-title function_ invoke__">iter_mut</span>() {
+        *v *= k;
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">data</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">3.0</span>];
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">s</span> = <span class="hljs-title function_ invoke__">sum</span>(&amp;data);       <span class="hljs-comment">// mượn đọc</span>
+    <span class="hljs-title function_ invoke__">scale</span>(&amp;<span class="hljs-keyword">mut</span> data, <span class="hljs-number">2.0</span>);    <span class="hljs-comment">// mượn ghi</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">"{s} {:?}"</span>, data);
+}</code></pre>
+<p><strong>Luật mượn:</strong> tại một thời điểm, chỉ được có</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span>nhiều tham chiếu đọc <code>&amp;T</code>, <strong>hoặc</strong></span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span>đúng một tham chiếu ghi <code>&amp;mut T</code>.</span></div></div>
+<p>Không bao giờ có cả hai cùng lúc. Luật này loại bỏ data race ngay từ lúc biên dịch: nếu có người đang ghi thì không ai được đọc.</p>
+<h3 id="ví-dụ-trong-đồ-án">Ví dụ trong đồ án</h3>
+<p><code>src/int8_expert.rs</code>, hàm <code>forward_reuse</code>:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-title function_ invoke__">pub</span>(<span class="hljs-keyword">crate</span>) <span class="hljs-keyword">fn</span> <span class="hljs-title function_">forward_reuse</span>&lt;<span class="hljs-symbol">'a</span>&gt;(
+    &amp;<span class="hljs-keyword">self</span>,                          <span class="hljs-comment">// mượn đọc expert (trọng số không đổi)</span>
+    input: &amp;[<span class="hljs-type">f32</span>],                  <span class="hljs-comment">// mượn đọc vector đầu vào</span>
+    scratch: &amp;<span class="hljs-symbol">'a</span> <span class="hljs-keyword">mut</span> ExpertScratch, <span class="hljs-comment">// mượn ghi vùng nhớ tạm</span>
+) <span class="hljs-punctuation">-&gt;</span> io::<span class="hljs-type">Result</span>&lt;&amp;<span class="hljs-symbol">'a</span> [<span class="hljs-type">f32</span>]&gt; {        <span class="hljs-comment">// trả về tham chiếu vào bên trong scratch</span></code></pre>
+<p>Thiết kế này cho phép tính expert hàng nghìn lần mà <strong>không cấp phát bộ nhớ mới</strong>: vùng nhớ tạm <code>scratch</code> được tái sử dụng, kết quả là một lát cắt nằm bên trong nó.</p>
+<h2 id="5-lifetime">5. Lifetime</h2>
+<p>Lifetime là cách Rust theo dõi "tham chiếu này còn hợp lệ đến khi nào". Phần lớn thời gian trình biên dịch tự suy ra. Khi một hàm trả về tham chiếu, đôi khi phải ghi rõ:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">longest</span>&lt;<span class="hljs-symbol">'a</span>&gt;(x: &amp;<span class="hljs-symbol">'a</span> <span class="hljs-type">str</span>, y: &amp;<span class="hljs-symbol">'a</span> <span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> &amp;<span class="hljs-symbol">'a</span> <span class="hljs-type">str</span> {
+    <span class="hljs-keyword">if</span> x.<span class="hljs-title function_ invoke__">len</span>() &gt; y.<span class="hljs-title function_ invoke__">len</span>() { x } <span class="hljs-keyword">else</span> { y }
+}</code></pre>
+<p><code>'a</code> nói rằng kết quả sống không lâu hơn cả <code>x</code> và <code>y</code>. Trong <code>forward_reuse</code> ở trên, <code>'a</code> nói rằng lát cắt kết quả sống không lâu hơn <code>scratch</code>. Nhờ vậy, không thể dùng kết quả sau khi <code>scratch</code> đã bị giải phóng hoặc bị ghi đè.</p>
+<p><strong>Cách đọc:</strong> khi thấy <code>'a</code>, hãy hỏi "tham chiếu trả về đang trỏ vào dữ liệu của tham số nào?".</p>
+<h2 id="6-struct-enum-và-match">6. Struct, enum và match</h2>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Expert</span> {
+    id: <span class="hljs-type">usize</span>,
+    weights: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u8</span>&gt;,
+    scales: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">f32</span>&gt;,
+}
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Expert</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">bytes</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">usize</span> {
+        <span class="hljs-keyword">self</span>.weights.<span class="hljs-title function_ invoke__">len</span>() + <span class="hljs-keyword">self</span>.scales.<span class="hljs-title function_ invoke__">len</span>() * <span class="hljs-number">4</span>
+    }
+}</code></pre>
+<p><code>enum</code> trong Rust mạnh hơn trong C: mỗi biến thể có thể mang dữ liệu riêng.</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">enum</span> <span class="hljs-title class_">DenseMatrix</span> {
+    <span class="hljs-title function_ invoke__">F32</span>(<span class="hljs-type">Vec</span>&lt;<span class="hljs-type">f32</span>&gt;),
+    Bf16 { rows: <span class="hljs-type">usize</span>, columns: <span class="hljs-type">usize</span>, values: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u16</span>&gt; },
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">bytes</span>(m: &amp;DenseMatrix) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">usize</span> {
+    <span class="hljs-keyword">match</span> m {
+        DenseMatrix::<span class="hljs-title function_ invoke__">F32</span>(v) =&gt; v.<span class="hljs-title function_ invoke__">len</span>() * <span class="hljs-number">4</span>,
+        DenseMatrix::Bf16 { values, .. } =&gt; values.<span class="hljs-title function_ invoke__">len</span>() * <span class="hljs-number">2</span>,
+    }
+}</code></pre>
+<p><code>match</code> bắt buộc xử lý <strong>mọi</strong> trường hợp. Thêm một biến thể mới mà quên xử lý ở đâu đó thì code không biên dịch được. Đây là lý do refactor trong Rust an toàn hơn.</p>
+<h3 id="ví-dụ-trong-đồ-án-1">Ví dụ trong đồ án</h3>
+<p><code>src/dense.rs</code> định nghĩa <code>DenseStorage</code> và đọc nó từ biến môi trường:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">pub</span> <span class="hljs-keyword">enum</span> <span class="hljs-title class_">DenseStorage</span> { F32, Bf16 }
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">DenseStorage</span> {
+    <span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">from_environment</span>() <span class="hljs-punctuation">-&gt;</span> io::<span class="hljs-type">Result</span>&lt;<span class="hljs-keyword">Self</span>&gt; {
+        <span class="hljs-keyword">match</span> std::env::<span class="hljs-title function_ invoke__">var</span>(<span class="hljs-string">"MOE_DENSE_STORAGE"</span>).<span class="hljs-title function_ invoke__">as_deref</span>() {
+            <span class="hljs-title function_ invoke__">Ok</span>(<span class="hljs-string">"f32"</span>) | <span class="hljs-title function_ invoke__">Err</span>(std::env::VarError::NotPresent) =&gt; <span class="hljs-title function_ invoke__">Ok</span>(<span class="hljs-keyword">Self</span>::F32),
+            <span class="hljs-title function_ invoke__">Ok</span>(<span class="hljs-string">"bf16"</span>) =&gt; <span class="hljs-title function_ invoke__">Ok</span>(<span class="hljs-keyword">Self</span>::Bf16),
+            _ =&gt; <span class="hljs-title function_ invoke__">Err</span>(<span class="hljs-title function_ invoke__">invalid</span>(<span class="hljs-string">"MOE_DENSE_STORAGE must be f32 or bf16"</span>)),
+        }
+    }
+}</code></pre>
+<p>Một dòng <code>match</code> xử lý gọn ba trường hợp: có giá trị hợp lệ, không đặt biến (dùng mặc định), và giá trị sai (báo lỗi ngay lúc khởi động thay vì chạy sai âm thầm). Đây là mẫu tốt để đọc cấu hình trong mọi dự án.</p>
+<h2 id="7-option-và-result-không-có-null-không-có-exception">7. Option và Result: không có null, không có exception</h2>
+<p>Rust không có <code>null</code>. Giá trị "có thể không có" dùng <code>Option&lt;T&gt;</code>:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">enum</span> <span class="hljs-title class_">Option</span>&lt;T&gt; { <span class="hljs-title function_ invoke__">Some</span>(T), <span class="hljs-literal">None</span> }
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">pos</span>: <span class="hljs-type">Option</span>&lt;<span class="hljs-type">usize</span>&gt; = cache.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">position</span>(|e| e.id == <span class="hljs-number">5</span>);
+<span class="hljs-keyword">match</span> pos {
+    <span class="hljs-title function_ invoke__">Some</span>(i) =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">"tìm thấy ở {i}"</span>),
+    <span class="hljs-literal">None</span> =&gt; <span class="hljs-built_in">println!</span>(<span class="hljs-string">"không có"</span>),
+}</code></pre>
+<p>Lỗi dùng <code>Result&lt;T, E&gt;</code>:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">enum</span> <span class="hljs-title class_">Result</span>&lt;T, E&gt; { <span class="hljs-title function_ invoke__">Ok</span>(T), <span class="hljs-title function_ invoke__">Err</span>(E) }</code></pre>
+<p>Toán tử <code>?</code> trả lỗi về cho hàm gọi nếu gặp <code>Err</code>:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">read_header</span>(path: &amp;<span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> std::io::<span class="hljs-type">Result</span>&lt;<span class="hljs-type">u64</span>&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">file</span> = std::fs::File::<span class="hljs-title function_ invoke__">open</span>(path)?;   <span class="hljs-comment">// lỗi mở file → trả về ngay</span>
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">prefix</span> = [<span class="hljs-number">0u8</span>; <span class="hljs-number">8</span>];
+    <span class="hljs-keyword">use</span> std::io::Read;
+    file.<span class="hljs-title function_ invoke__">read_exact</span>(&amp;<span class="hljs-keyword">mut</span> prefix)?;               <span class="hljs-comment">// lỗi đọc → trả về ngay</span>
+    <span class="hljs-title function_ invoke__">Ok</span>(<span class="hljs-type">u64</span>::<span class="hljs-title function_ invoke__">from_le_bytes</span>(prefix))
+}</code></pre>
+<p>Trong đồ án gần như mọi hàm trả <code>io::Result&lt;T&gt;</code>, và có một hàm trợ giúp tạo lỗi, <code>invalid</code> trong <code>src/backend.rs</code>:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-title function_ invoke__">pub</span>(<span class="hljs-keyword">crate</span>) <span class="hljs-keyword">fn</span> <span class="hljs-title function_">invalid</span>(message: <span class="hljs-keyword">impl</span> <span class="hljs-title class_">Into</span>&lt;<span class="hljs-type">String</span>&gt;) <span class="hljs-punctuation">-&gt;</span> io::Error {
+    io::Error::<span class="hljs-title function_ invoke__">new</span>(io::ErrorKind::InvalidData, message.<span class="hljs-title function_ invoke__">into</span>())
+}</code></pre>
+<p>Các phương thức hay dùng với Option/Result: <code>ok_or_else</code> (đổi <code>None</code> thành lỗi), <code>map_err</code> (đổi kiểu lỗi), <code>unwrap_or</code> (giá trị mặc định), <code>is_some_and</code>.</p>
+<p><strong>Quy tắc:</strong> chỉ dùng <code>.unwrap()</code> khi chắc chắn không thể lỗi, hoặc trong test. Trong code production, <code>unwrap()</code> gặp lỗi sẽ làm sập chương trình.</p>
+<h2 id="8-kiểm-tra-tràn-số">8. Kiểm tra tràn số</h2>
+<p>Nhân hai <code>usize</code> lớn có thể tràn. Ở bản debug Rust báo lỗi khi tràn; ở bản release thì kết quả bị quấn vòng (wrap), sai một cách âm thầm. Code đọc tệp từ bên ngoài phải dùng phép tính có kiểm tra. Trong <code>src/safetensors.rs</code>:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">let</span> <span class="hljs-variable">elements</span> = descriptor.shape.<span class="hljs-title function_ invoke__">iter</span>()
+    .<span class="hljs-title function_ invoke__">try_fold</span>(<span class="hljs-number">1usize</span>, |n, d| n.<span class="hljs-title function_ invoke__">checked_mul</span>(*d))      <span class="hljs-comment">// None nếu tràn</span>
+    .<span class="hljs-title function_ invoke__">ok_or_else</span>(|| <span class="hljs-title function_ invoke__">invalid</span>(<span class="hljs-string">"tensor shape overflow"</span>))?;</code></pre>
+<p>Vì sao cẩn thận như vậy? Vì header của tệp checkpoint có thể bị hỏng hoặc bị cố tình làm sai. Một shape khổng lồ nhân tràn ra số nhỏ có thể khiến chương trình cấp phát thiếu rồi đọc tràn bộ đệm. Đây là tư duy <strong>không tin dữ liệu đầu vào</strong>, áp dụng cho mọi code phân tích tệp hoặc gói tin mạng.</p>
+<h2 id="9-iterator">9. Iterator</h2>
+<p>Rust khuyến khích dùng iterator thay vòng lặp chỉ số, vì vừa gọn vừa giúp trình biên dịch bỏ kiểm tra biên và tự vector hóa:</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">let</span> <span class="hljs-variable">dot</span>: <span class="hljs-type">f32</span> = a.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">zip</span>(b.<span class="hljs-title function_ invoke__">iter</span>()).<span class="hljs-title function_ invoke__">map</span>(|(x, y)| x * y).<span class="hljs-title function_ invoke__">sum</span>();</code></pre>
+<p>Một số adaptor hay gặp trong đồ án:</p>
+<table><thead><tr><th style="text-align:left">Adaptor</th><th style="text-align:left">Ý nghĩa</th></tr></thead><tbody><tr><td style="text-align:left"><code>zip</code></td><td style="text-align:left">ghép hai iterator thành cặp</td></tr><tr><td style="text-align:left"><code>chunks_exact(n)</code></td><td style="text-align:left">cắt thành các khối đúng n phần tử; phần dư lấy bằng <code>.remainder()</code></td></tr><tr><td style="text-align:left"><code>enumerate</code></td><td style="text-align:left">thêm chỉ số</td></tr><tr><td style="text-align:left"><code>position</code></td><td style="text-align:left">tìm chỉ số phần tử đầu tiên thỏa điều kiện</td></tr><tr><td style="text-align:left"><code>fold</code> / <code>try_fold</code></td><td style="text-align:left">gộp dần thành một giá trị, <code>try_</code> cho phép dừng khi lỗi</td></tr><tr><td style="text-align:left"><code>par_iter</code>, <code>par_chunks_mut</code></td><td style="text-align:left">phiên bản song song của Rayon (module 02)</td></tr></tbody></table>
+<p><code>chunks_exact(8)</code> là kỹ thuật quan trọng: <code>src/backend.rs::dot_product</code> dùng nó để có 8 bộ cộng độc lập, giúp CPU tính 8 phép nhân cùng lúc (giải thích ở module 02).</p>
+<h2 id="10-trait">10. Trait</h2>
+<p>Trait giống interface: một tập phương thức mà kiểu phải cài đặt.</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">trait</span> <span class="hljs-title class_">Shape</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">area</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span>;
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Circle</span> { r: <span class="hljs-type">f64</span> }
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Shape</span> <span class="hljs-keyword">for</span> <span class="hljs-title class_">Circle</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">area</span>(&amp;<span class="hljs-keyword">self</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span> { std::<span class="hljs-type">f64</span>::consts::PI * <span class="hljs-keyword">self</span>.r * <span class="hljs-keyword">self</span>.r }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">print_area</span>(s: &amp;<span class="hljs-keyword">impl</span> <span class="hljs-title class_">Shape</span>) {         <span class="hljs-comment">// nhận bất kỳ kiểu nào cài Shape</span>
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">"{}"</span>, s.<span class="hljs-title function_ invoke__">area</span>());
+}</code></pre>
+<p>Trait chuẩn hay gặp:</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><code>Debug</code> (in bằng <code>{:?}</code>), <code>Clone</code>, <code>Copy</code>, <code>PartialEq</code>: thường sinh tự động bằng <code>#[derive(...)]</code>.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><code>Serialize</code>/<code>Deserialize</code> của serde: chuyển struct sang JSON và ngược lại. <code>src/main.rs</code> dùng chúng cho request/response HTTP.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><code>Drop</code>: chạy code khi giá trị bị hủy. <code>src/olmoe.rs</code> cài <code>Drop for OlmoeModel</code>; module 10 dùng nó để giải phóng bộ nhớ GPU đúng thứ tự.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><code>Send</code> / <code>Sync</code>: đánh dấu kiểu được chuyển hoặc chia sẻ giữa các luồng (module 02).</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><code>Stream</code>: chuỗi giá trị bất đồng bộ (module 03). <code>src/engine.rs</code> cài <code>Stream for ChatStream</code>.</span></div></div>
+<h2 id="11-module-crate-và-cargo">11. Module, crate và Cargo</h2>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Crate</strong> là một đơn vị biên dịch (thư viện hoặc chương trình). Đồ án là crate <code>moe-tier-engine</code>, khai báo trong <code>Cargo.toml</code>.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Module</strong> chia code trong crate. <code>src/lib.rs</code> liệt kê các module (<code>pub mod olmoe;</code>...). <code>src/main.rs</code> là chương trình server.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Phạm vi truy cập:</strong> <code>pub</code> (công khai), <code>pub(crate)</code> (chỉ trong crate), không ghi gì (riêng tư trong module).</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Dependency</strong> khai báo trong <code>[dependencies]</code> của <code>Cargo.toml</code>. Đồ án dùng ít dependency có chủ đích: <code>axum</code>/<code>tokio</code> (web, async), <code>rayon</code> (song song), <code>serde</code> (JSON), <code>tokenizers</code> (bộ mã hóa văn bản), <code>minijinja</code> (render khuôn mẫu hội thoại).</span></div></div>
+<p>Lệnh hay dùng:</p>
+<pre><code class="language-bash hljs" data-highlighted="yes">cargo build --release        <span class="hljs-comment"># build bản tối ưu (luôn dùng bản này khi đo tốc độ)</span>
+cargo <span class="hljs-built_in">test</span>                   <span class="hljs-comment"># chạy test</span>
+cargo <span class="hljs-built_in">test</span> ten_test          <span class="hljs-comment"># chạy test có tên chứa chuỗi</span>
+cargo clippy -- -D warnings  <span class="hljs-comment"># kiểm tra lỗi phong cách và lỗi tiềm ẩn</span>
+cargo <span class="hljs-built_in">fmt</span>                    <span class="hljs-comment"># định dạng code</span>
+cargo run --release --example dump_logits -- ARG1 ARG2   <span class="hljs-comment"># chạy một example</span></code></pre>
+<p>Bản debug có thể chậm hơn bản release 10–50 lần với code tính toán. Đo hiệu năng bằng bản debug là sai lầm kinh điển.</p>
+<h2 id="12-test">12. Test</h2>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">add</span>(a: <span class="hljs-type">i32</span>, b: <span class="hljs-type">i32</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">i32</span> { a + b }
+
+<span class="hljs-meta">#[cfg(test)]</span>                 <span class="hljs-comment">// chỉ biên dịch khi chạy test</span>
+<span class="hljs-keyword">mod</span> tests {
+    <span class="hljs-keyword">use</span> super::*;
+
+    <span class="hljs-meta">#[test]</span>
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">adds_two_numbers</span>() {
+        <span class="hljs-built_in">assert_eq!</span>(<span class="hljs-title function_ invoke__">add</span>(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>), <span class="hljs-number">5</span>);
+    }
+}</code></pre>
+<p>Trong đồ án có hai loại test:</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Unit test</strong> nằm ngay trong file (khối <code>mod tests</code> ở cuối <code>src/olmoe.rs</code>, <code>src/backend.rs</code>...).</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Integration test</strong> nằm trong <code>tests/</code>, ví dụ <code>tests/olmoe_reference.rs</code> so logits của engine với giá trị tham chiếu do PyTorch sinh ra (module 12).</span></div></div>
+<p>Tên test trong đồ án mô tả hành vi, ví dụ <code>gpu_expert_compute_matches_cpu_and_skips_vram_downloads</code>. Đọc tên test là cách nhanh nhất để biết code được kỳ vọng làm gì.</p>
+<hr>
+<h2 id="bài-tập">Bài tập</h2>
+<p>Tạo thư mục <code>~/study-ex/</code> và làm từng bài bằng <code>cargo new</code>.</p>
+<h3 id="bài-1---ownership">Bài 1 ★ — Ownership</h3>
+<p>Đoạn code sau có lỗi biên dịch. Giải thích lỗi và sửa theo <strong>hai</strong> cách khác nhau.</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">total</span>(v: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">f32</span>&gt;) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f32</span> { v.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">sum</span>() }
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">data</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">3.0</span>];
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">t</span> = <span class="hljs-title function_ invoke__">total</span>(data);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">"{t} {}"</span>, data.<span class="hljs-title function_ invoke__">len</span>());
+}</code></pre>
+<p>&lt;details&gt;&lt;summary&gt;Lời giải&lt;/summary&gt;</p>
+<p><code>total</code> nhận <code>Vec&lt;f32&gt;</code> theo giá trị nên <code>data</code> bị move vào hàm. Sau lời gọi, <code>data</code> không còn dùng được.</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Cách 1 (đúng nhất):</strong> cho hàm mượn, <code>fn total(v: &amp;[f32]) -&gt; f32</code>, và gọi <code>total(&amp;data)</code>. Không sao chép, <code>data</code> vẫn thuộc <code>main</code>.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><strong>Cách 2:</strong> gọi <code>total(data.clone())</code>. Chạy được nhưng tốn một lần sao chép toàn bộ vector. Với vector trọng số vài MB, đây là lãng phí lớn.</span></div></div>
+<p>Bài học: hàm chỉ cần đọc dữ liệu thì nhận <code>&amp;[T]</code> hoặc <code>&amp;T</code>.<br>
+&lt;/details&gt;</p>
+<h3 id="bài-2---luật-mượn">Bài 2 ★ — Luật mượn</h3>
+<p>Vì sao đoạn này không biên dịch? Sửa lại.</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">cache</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">30</span>];
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">first</span> = &amp;cache[<span class="hljs-number">0</span>];
+    cache.<span class="hljs-title function_ invoke__">push</span>(<span class="hljs-number">40</span>);
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">"{first}"</span>);
+}</code></pre>
+<p>&lt;details&gt;&lt;summary&gt;Lời giải&lt;/summary&gt;</p>
+<p><code>first</code> là tham chiếu đọc vào <code>cache</code>, còn <code>push</code> cần mượn ghi. Hai thứ này không được tồn tại cùng lúc. Lý do sâu xa: <code>push</code> có thể phải cấp phát vùng nhớ mới lớn hơn và chép dữ liệu sang, khi đó <code>first</code> sẽ trỏ vào vùng nhớ cũ đã giải phóng. Trong C++ đây là lỗi iterator invalidation; Rust chặn từ lúc biên dịch.</p>
+<p>Sửa: copy giá trị ra trước (<code>let first = cache[0];</code>, vì <code>i32</code> là kiểu Copy), hoặc in trước rồi mới <code>push</code>.<br>
+&lt;/details&gt;</p>
+<h3 id="bài-3---enum-và-match">Bài 3 ★ — Enum và match</h3>
+<p>Viết <code>enum Precision { Int8, Int4, Bf16, F32 }</code> và hàm <code>bytes_per_weight(p: Precision) -&gt; f32</code> (INT4 là 0,5 byte). Viết thêm hàm tính dung lượng một expert OLMoE (<code>d = 2048</code>, <code>m = 1024</code>, gồm 3 ma trận <code>d×m</code>) theo từng precision, <strong>chưa tính</strong> hệ số tỉ lệ. Viết test cho trường hợp INT8.</p>
+<p>&lt;details&gt;&lt;summary&gt;Lời giải&lt;/summary&gt;</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-meta">#[derive(Clone, Copy)]</span>
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Precision</span> { Int8, Int4, Bf16, F32 }
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">bytes_per_weight</span>(p: Precision) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f32</span> {
+    <span class="hljs-keyword">match</span> p {
+        Precision::Int8 =&gt; <span class="hljs-number">1.0</span>,
+        Precision::Int4 =&gt; <span class="hljs-number">0.5</span>,
+        Precision::Bf16 =&gt; <span class="hljs-number">2.0</span>,
+        Precision::F32 =&gt; <span class="hljs-number">4.0</span>,
+    }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">expert_bytes</span>(d: <span class="hljs-type">usize</span>, m: <span class="hljs-type">usize</span>, p: Precision) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">f64</span> {
+    (<span class="hljs-number">3</span> * d * m) <span class="hljs-keyword">as</span> <span class="hljs-type">f64</span> * <span class="hljs-title function_ invoke__">bytes_per_weight</span>(p) <span class="hljs-keyword">as</span> <span class="hljs-type">f64</span>
+}
+
+<span class="hljs-meta">#[cfg(test)]</span>
+<span class="hljs-keyword">mod</span> tests {
+    <span class="hljs-keyword">use</span> super::*;
+    <span class="hljs-meta">#[test]</span>
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">int8_expert_is_6_mib</span>() {
+        <span class="hljs-built_in">assert_eq!</span>(<span class="hljs-title function_ invoke__">expert_bytes</span>(<span class="hljs-number">2048</span>, <span class="hljs-number">1024</span>, Precision::Int8), <span class="hljs-number">6_291_456.0</span>);
+    }
+}</code></pre>
+<p>6 291 456 byte = 6 MiB. Cộng hệ số tỉ lệ FP32 <code>(2m + d) × 4 = 16 384</code> byte thì được 6 307 840 byte, đúng con số trong báo cáo.<br>
+&lt;/details&gt;</p>
+<h3 id="bài-4---result-và-">Bài 4 ★★ — Result và <code>?</code></h3>
+<p>Viết hàm <code>parse_cache_mib(s: &amp;str) -&gt; Result&lt;usize, String&gt;</code> nhận chuỗi như <code>"64"</code> và trả về số byte (<code>64 × 1024 × 1024</code>). Báo lỗi nếu chuỗi không phải số, bằng 0, hoặc phép nhân bị tràn. Dùng <code>checked_mul</code>.</p>
+<p>&lt;details&gt;&lt;summary&gt;Lời giải&lt;/summary&gt;</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">parse_cache_mib</span>(s: &amp;<span class="hljs-type">str</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Result</span>&lt;<span class="hljs-type">usize</span>, <span class="hljs-type">String</span>&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">mib</span>: <span class="hljs-type">usize</span> = s.<span class="hljs-title function_ invoke__">trim</span>().<span class="hljs-title function_ invoke__">parse</span>().<span class="hljs-title function_ invoke__">map_err</span>(|e| <span class="hljs-built_in">format!</span>(<span class="hljs-string">"không phải số: {e}"</span>))?;
+    <span class="hljs-keyword">if</span> mib == <span class="hljs-number">0</span> {
+        <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">Err</span>(<span class="hljs-string">"cache phải lớn hơn 0"</span>.<span class="hljs-title function_ invoke__">into</span>());
+    }
+    mib.<span class="hljs-title function_ invoke__">checked_mul</span>(<span class="hljs-number">1024</span> * <span class="hljs-number">1024</span>).<span class="hljs-title function_ invoke__">ok_or_else</span>(|| <span class="hljs-string">"tràn số"</span>.<span class="hljs-title function_ invoke__">to_string</span>())
+}
+
+<span class="hljs-meta">#[test]</span>
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">cases</span>() {
+    <span class="hljs-built_in">assert_eq!</span>(<span class="hljs-title function_ invoke__">parse_cache_mib</span>(<span class="hljs-string">"64"</span>), <span class="hljs-title function_ invoke__">Ok</span>(<span class="hljs-number">67_108_864</span>));
+    <span class="hljs-built_in">assert!</span>(<span class="hljs-title function_ invoke__">parse_cache_mib</span>(<span class="hljs-string">"abc"</span>).<span class="hljs-title function_ invoke__">is_err</span>());
+    <span class="hljs-built_in">assert!</span>(<span class="hljs-title function_ invoke__">parse_cache_mib</span>(<span class="hljs-string">"0"</span>).<span class="hljs-title function_ invoke__">is_err</span>());
+    <span class="hljs-built_in">assert!</span>(<span class="hljs-title function_ invoke__">parse_cache_mib</span>(&amp;<span class="hljs-type">usize</span>::MAX.<span class="hljs-title function_ invoke__">to_string</span>()).<span class="hljs-title function_ invoke__">is_err</span>());
+}</code></pre>
+<p>&lt;/details&gt;</p>
+<h3 id="bài-5---iterator">Bài 5 ★★ — Iterator</h3>
+<p>Không dùng vòng lặp <code>for</code> có chỉ số, hãy viết:</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">1.</span><span><code>argmax(v: &amp;[f32]) -&gt; usize</code>: chỉ số phần tử lớn nhất. Khi bằng nhau thì lấy chỉ số nhỏ hơn.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">2.</span><span><code>top_k(v: &amp;[f32], k: usize) -&gt; Vec&lt;usize&gt;</code>: k chỉ số có giá trị lớn nhất, giảm dần.</span></div></div>
+<p>So sánh <code>argmax</code> của bạn với <code>argmax_greedy</code> trong <code>src/olmoe.rs</code>.</p>
+<p>&lt;details&gt;&lt;summary&gt;Lời giải&lt;/summary&gt;</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">argmax</span>(v: &amp;[<span class="hljs-type">f32</span>]) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">usize</span> {
+    v.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">enumerate</span>()
+        .<span class="hljs-title function_ invoke__">fold</span>((<span class="hljs-number">0</span>, <span class="hljs-type">f32</span>::NEG_INFINITY), |(bi, bv), (i, &amp;x)| <span class="hljs-keyword">if</span> x &gt; bv { (i, x) } <span class="hljs-keyword">else</span> { (bi, bv) })
+        .<span class="hljs-number">0</span>
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">top_k</span>(v: &amp;[<span class="hljs-type">f32</span>], k: <span class="hljs-type">usize</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">usize</span>&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">idx</span>: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">usize</span>&gt; = (<span class="hljs-number">0</span>..v.<span class="hljs-title function_ invoke__">len</span>()).<span class="hljs-title function_ invoke__">collect</span>();
+    idx.<span class="hljs-title function_ invoke__">sort_by</span>(|&amp;a, &amp;b| v[b].<span class="hljs-title function_ invoke__">total_cmp</span>(&amp;v[a]).<span class="hljs-title function_ invoke__">then</span>(a.<span class="hljs-title function_ invoke__">cmp</span>(&amp;b)));
+    idx.<span class="hljs-title function_ invoke__">truncate</span>(k);
+    idx
+}</code></pre>
+<p>Dùng <code>&gt;</code> (không phải <code>&gt;=</code>) trong <code>argmax</code> để giữ chỉ số nhỏ khi bằng nhau. <code>total_cmp</code> so sánh được cả NaN, còn <code>partial_cmp().unwrap()</code> sẽ panic nếu gặp NaN.</p>
+<p><code>top_k</code> ở đây sắp xếp toàn bộ, tốn O(n log n). Engine dùng cách nhanh hơn: phân hoạch lấy nhóm k phần tử lớn nhất (<code>select_nth_unstable_by</code>), rồi chỉ sắp xếp nhóm đó. Xem test <code>test_zero_alloc_topk_matches_full_sort</code> trong <code>src/olmoe.rs</code>: nó kiểm cách nhanh cho kết quả giống hệt cách sắp xếp toàn bộ.<br>
+&lt;/details&gt;</p>
+<h3 id="bài-6---đọc-code-thật">Bài 6 ★★ — Đọc code thật</h3>
+<p>Mở <code>src/safetensors.rs</code>, hàm <code>add_shard</code>. Trả lời:</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">1.</span><span>8 byte đầu tiên của tệp <code>.safetensors</code> chứa gì?</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">2.</span><span>Hàm kiểm tra những điều kiện nào để đảm bảo các tensor không chồng lấn nhau?</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">3.</span><span>Vì sao tensor được lưu kèm <code>offset: start + begin</code>, thay vì chỉ <code>begin</code>?</span></div></div>
+<p>&lt;details&gt;&lt;summary&gt;Lời giải&lt;/summary&gt;</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">1.</span><span>Độ dài phần header JSON, dạng số nguyên 64 bit little-endian.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">2.</span><span>Mỗi tensor có <code>end &gt;= begin</code>, <code>end</code> không vượt độ dài phần dữ liệu, và <code>end - begin</code> đúng bằng <code>số phần tử × kích thước kiểu</code>. Sau đó các khoảng <code>[begin, end)</code> được sắp xếp và kiểm tra nối tiếp nhau không có khe hở hay chồng lấn (<code>begin != cursor</code> thì lỗi). Cuối cùng, tổng độ dài phải bằng đúng phần dữ liệu của tệp.</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">3.</span><span><code>begin</code> tính từ đầu vùng dữ liệu, còn vùng dữ liệu bắt đầu sau 8 byte độ dài và phần header. Lưu luôn vị trí tuyệt đối trong tệp để khi đọc chỉ cần một lần <code>pread(offset)</code>, không phải cộng lại mỗi lần. &lt;/details&gt;</span></div></div>
+<h3 id="bài-7---thiết-kế-với-ownership">Bài 7 ★★★ — Thiết kế với ownership</h3>
+<p>Viết <code>struct ExpertCache</code> với ngân sách byte cố định, có hai phương thức:</p>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><code>get(&amp;mut self, id: usize) -&gt; Option&lt;&amp;Vec&lt;u8&gt;&gt;</code></span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><code>insert(&amp;mut self, id: usize, data: Vec&lt;u8&gt;)</code>: khi vượt ngân sách thì bỏ expert được chèn sớm nhất (FIFO).</span></div></div>
+<p>Yêu cầu: không dùng <code>clone()</code> cho dữ liệu expert. Viết test chứng minh tổng byte không bao giờ vượt ngân sách.</p>
+<p>&lt;details&gt;&lt;summary&gt;Lời giải&lt;/summary&gt;</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">use</span> std::collections::VecDeque;
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">ExpertCache</span> {
+    budget: <span class="hljs-type">usize</span>,
+    used: <span class="hljs-type">usize</span>,
+    entries: VecDeque&lt;(<span class="hljs-type">usize</span>, <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u8</span>&gt;)&gt;,
+}
+
+<span class="hljs-keyword">impl</span> <span class="hljs-title class_">ExpertCache</span> {
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">new</span>(budget: <span class="hljs-type">usize</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-keyword">Self</span> { <span class="hljs-keyword">Self</span> { budget, used: <span class="hljs-number">0</span>, entries: VecDeque::<span class="hljs-title function_ invoke__">new</span>() } }
+
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">get</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>, id: <span class="hljs-type">usize</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Option</span>&lt;&amp;<span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u8</span>&gt;&gt; {
+        <span class="hljs-keyword">self</span>.entries.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">find</span>(|(i, _)| *i == id).<span class="hljs-title function_ invoke__">map</span>(|(_, d)| d)
+    }
+
+    <span class="hljs-keyword">fn</span> <span class="hljs-title function_">insert</span>(&amp;<span class="hljs-keyword">mut</span> <span class="hljs-keyword">self</span>, id: <span class="hljs-type">usize</span>, data: <span class="hljs-type">Vec</span>&lt;<span class="hljs-type">u8</span>&gt;) {
+        <span class="hljs-keyword">if</span> data.<span class="hljs-title function_ invoke__">len</span>() &gt; <span class="hljs-keyword">self</span>.budget { <span class="hljs-keyword">return</span>; }           <span class="hljs-comment">// không bao giờ vừa</span>
+        <span class="hljs-keyword">while</span> <span class="hljs-keyword">self</span>.used + data.<span class="hljs-title function_ invoke__">len</span>() &gt; <span class="hljs-keyword">self</span>.budget {
+            <span class="hljs-keyword">let</span> (_, old) = <span class="hljs-keyword">self</span>.entries.<span class="hljs-title function_ invoke__">pop_front</span>().<span class="hljs-title function_ invoke__">unwrap</span>();
+            <span class="hljs-keyword">self</span>.used -= old.<span class="hljs-title function_ invoke__">len</span>();                       <span class="hljs-comment">// old bị drop ở đây, RAM được trả</span>
+        }
+        <span class="hljs-keyword">self</span>.used += data.<span class="hljs-title function_ invoke__">len</span>();
+        <span class="hljs-keyword">self</span>.entries.<span class="hljs-title function_ invoke__">push_back</span>((id, data));               <span class="hljs-comment">// data được move vào, không copy</span>
+    }
+}
+
+<span class="hljs-meta">#[test]</span>
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">never_exceeds_budget</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">c</span> = ExpertCache::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">100</span>);
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">i</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>..<span class="hljs-number">50</span> {
+        c.<span class="hljs-title function_ invoke__">insert</span>(i, <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0u8</span>; <span class="hljs-number">7</span> + i % <span class="hljs-number">30</span>]);
+        <span class="hljs-built_in">assert!</span>(c.used &lt;= <span class="hljs-number">100</span>);
+        <span class="hljs-built_in">assert_eq!</span>(c.used, c.entries.<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">map</span>(|(_, d)| d.<span class="hljs-title function_ invoke__">len</span>()).sum::&lt;<span class="hljs-type">usize</span>&gt;());
+    }
+}</code></pre>
+<p>So sánh với engine: <code>layer.cache</code> trong <code>src/olmoe.rs</code> cũng là danh sách có ngân sách byte, nhưng chọn expert bị loại theo heat (module 09). Engine còn <strong>tái sử dụng</strong> vùng nhớ của expert bị loại (<code>recycled_buffers</code>) thay vì drop, để tránh cấp phát lại. Đó là bước tối ưu tiếp theo của bài này.<br>
+&lt;/details&gt;</p>
+<h3 id="bài-8---đọc-safetensors">Bài 8 ★★★ — Đọc safetensors</h3>
+<p>Viết chương trình Rust nhận đường dẫn tới một tệp <code>.safetensors</code> (ví dụ một shard trong <code>../Models/olmoe_merged</code>) và in ra 10 tensor đầu tiên cùng dtype, shape và số byte. Chỉ dùng <code>std</code> và <code>serde_json</code>.</p>
+<p>&lt;details&gt;&lt;summary&gt;Gợi ý và lời giải&lt;/summary&gt;</p>
+<p>Đọc 8 byte độ dài header, đọc header, <code>serde_json::from_slice::&lt;serde_json::Value&gt;</code>, duyệt các key trừ <code>__metadata__</code>. Mỗi entry có <code>dtype</code>, <code>shape</code>, <code>data_offsets</code>.</p>
+<pre><code class="language-rust hljs" data-highlighted="yes"><span class="hljs-keyword">use</span> std::{fs::File, io::Read};
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() <span class="hljs-punctuation">-&gt;</span> std::io::<span class="hljs-type">Result</span>&lt;()&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">path</span> = std::env::<span class="hljs-title function_ invoke__">args</span>().<span class="hljs-title function_ invoke__">nth</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">expect</span>(<span class="hljs-string">"đường dẫn"</span>);
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">f</span> = File::<span class="hljs-title function_ invoke__">open</span>(path)?;
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">len</span> = [<span class="hljs-number">0u8</span>; <span class="hljs-number">8</span>];
+    f.<span class="hljs-title function_ invoke__">read_exact</span>(&amp;<span class="hljs-keyword">mut</span> len)?;
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">header</span> = <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0u8</span>; <span class="hljs-type">u64</span>::<span class="hljs-title function_ invoke__">from_le_bytes</span>(len) <span class="hljs-keyword">as</span> <span class="hljs-type">usize</span>];
+    f.<span class="hljs-title function_ invoke__">read_exact</span>(&amp;<span class="hljs-keyword">mut</span> header)?;
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">json</span>: serde_json::Value = serde_json::<span class="hljs-title function_ invoke__">from_slice</span>(&amp;header).<span class="hljs-title function_ invoke__">unwrap</span>();
+    <span class="hljs-keyword">for</span> (name, info) <span class="hljs-keyword">in</span> json.<span class="hljs-title function_ invoke__">as_object</span>().<span class="hljs-title function_ invoke__">unwrap</span>().<span class="hljs-title function_ invoke__">iter</span>().<span class="hljs-title function_ invoke__">filter</span>(|(k, _)| *k != <span class="hljs-string">"__metadata__"</span>).<span class="hljs-title function_ invoke__">take</span>(<span class="hljs-number">10</span>) {
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">off</span> = &amp;info[<span class="hljs-string">"data_offsets"</span>];
+        <span class="hljs-keyword">let</span> <span class="hljs-variable">bytes</span> = off[<span class="hljs-number">1</span>].<span class="hljs-title function_ invoke__">as_u64</span>().<span class="hljs-title function_ invoke__">unwrap</span>() - off[<span class="hljs-number">0</span>].<span class="hljs-title function_ invoke__">as_u64</span>().<span class="hljs-title function_ invoke__">unwrap</span>();
+        <span class="hljs-built_in">println!</span>(<span class="hljs-string">"{name}: {} {} {} byte"</span>, info[<span class="hljs-string">"dtype"</span>], info[<span class="hljs-string">"shape"</span>], bytes);
+    }
+    <span class="hljs-title function_ invoke__">Ok</span>(())
+}</code></pre>
+<p>Bạn sẽ thấy tensor expert có dtype <code>I8</code> và tên dạng <code>model.layers.N.mlp.experts.E...</code>, kèm tensor scales <code>F32</code>. Xem chính xác tên tensor trong <code>src/int8_expert.rs</code> (hàm <code>load_reusing</code>).<br>
+&lt;/details&gt;</p>
+<h2 id="tài-liệu-đọc-thêm">Tài liệu đọc thêm</h2>
+<div class="md-list"><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><em>The Rust Programming Language</em> (sách chính thức, miễn phí): https://doc.rust-lang.org/book/ — chương 4 (ownership), 6 (enum), 9 (lỗi), 10 (trait, lifetime), 11 (test).</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span><em>Rust by Example</em>: https://doc.rust-lang.org/rust-by-example/</span></div><div class="md-item" style="padding-left:0.00em"><span class="md-marker">•</span><span>Rustlings, bài tập nhỏ có chấm tự động: https://github.com/rust-lang/rustlings</span></div></div>
+
+
+
+</body></html>
