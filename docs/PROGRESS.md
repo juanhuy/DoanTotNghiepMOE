@@ -4392,3 +4392,15 @@ Mục tiêu đã chốt: chạy Qwen3-30B-A3B INT8 (~31GB, gấp đôi RAM máy)
 - **Study:** module 09 (đặt theo tần suất, mục 6.2b bảng mô phỏng), 10 (vì sao không đưa dense lên GPU), 11 (mục 6b mô phỏng trước khi đo, dự đoán sai được ghi lại), 13 (bài 6 thành đối chiếu với commit thật), 14 (câu hỏi bảo vệ Qwen3/GPU, INT4, 11% expert, hồ sơ tần suất, 16 so sánh, kế hoạch ba tháng, câu không nên nói), 07 (ghi quyết định bỏ INT4).
 - `baocao/README.md` trỏ tới bản cuối; `GIOI_HAN_VA_HUONG_PHAT_TRIEN.md` thêm đính chính, không sửa nội dung cũ.
 - **Kiểm tra:** `tools/check.py` và `--web` đạt. File `baocao/lan2/latex/BKDK2_C51.pdf` và `study/1.html` của người dùng không đụng tới.
+
+
+## 2026-12-20 — Hỗ trợ `qk_norm: false` và converter cho `TrainModelMoe`
+
+- **Thay đổi:**
+  - `src/olmoe.rs`: thêm trường tùy chọn `qk_norm: bool` (mặc định `true`, không đổi hành vi OLMoE/Qwen3 hiện có). Khi `qk_norm: false`, bỏ qua nạp `self_attn.q_norm.weight`/`k_norm.weight` và bỏ qua `qk_norm_in_place` ở cả decode (`step_inner`) và prefill (`prefill_inner`). Thêm unit test hồi quy `qk_norm_false_loads_and_skips_qk_normalization_in_prefill_and_decode`.
+  - `tools/prepare_trainmoe.py`: script thuần stdlib chuyển checkpoint PyTorch `TrainModelMoe` (`.pt`) sang định dạng INT8 Safetensors (`merged_weight` + `qs`, dense F32, `config.json` với `qk_norm: false`, `tokenizer_config.json`).
+  - Đã chuyển `references/TrainModelMoe/best.pt` (step 8000, 8 lớp × 8 expert, `d_model=512`, GQA 8/4) → `models/trainmoe-int8` (~318 MiB).
+- **Kiểm tra:**
+  - `python3 tools/check.py --rust`: **PASS** (40 evidence artifacts, 118 Python tests, `cargo fmt`, `cargo clippy --all-targets --locked -- -D warnings`, 133 lib + 24 bin/integration Rust tests).
+  - Smoke `MOE_GPU_MODE=cpu cargo run --example dump_logits -- models/trainmoe-int8 ...`: **PASS** (`7 positions`, logits hữu hạn, top-5 token IDs hợp lệ trên prompt GPT-2).
+- **Giới hạn / chưa kiểm:** Chưa chạy CUDA GPU thực tế và chưa chạy đối chiếu logits Rust vs PyTorch trên `best.pt` trong sandbox (sandbox không có `torch` và GPU). `models/trainmoe-int8` chưa có file `tokenizer.json` của GPT-2 (cần bổ sung qua `--tokenizer-json` nếu chạy endpoint chat/Web UI bằng text).

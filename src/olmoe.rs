@@ -66,6 +66,9 @@ pub struct Config {
     mlp_only_layers: Vec<usize>,
     #[serde(default)]
     use_sliding_window: bool,
+    /// Apply RMSNorm to Q and K before RoPE (true for OLMoE/Qwen3; false for models without QK-Norm).
+    #[serde(default = "default_qk_norm")]
+    qk_norm: bool,
 }
 
 /// Largest expert count per layer supported by fixed-size routing scratch.
@@ -179,6 +182,10 @@ fn embedding_on_disk(decoded_bytes: usize) -> io::Result<bool> {
 
 fn default_rms_norm_eps() -> f32 {
     1e-5
+}
+
+fn default_qk_norm() -> bool {
+    true
 }
 
 impl Config {
@@ -1068,13 +1075,20 @@ impl OlmoeModel {
             let input_norm = load("input_layernorm.weight", &[d])?;
             let post_norm = load("post_attention_layernorm.weight", &[d])?;
             // OLMoE normalizes the whole q/k vector; Qwen3 normalizes each head.
-            let (q_norm_width, k_norm_width) = if config.is_qwen3_moe() {
-                (hd, hd)
+            // Models with `qk_norm: false` (e.g. TrainModelMoe) skip QK-Norm.
+            let (q_norm, k_norm) = if config.qk_norm {
+                let (q_norm_width, k_norm_width) = if config.is_qwen3_moe() {
+                    (hd, hd)
+                } else {
+                    (qd, kd)
+                };
+                (
+                    load("self_attn.q_norm.weight", &[q_norm_width])?,
+                    load("self_attn.k_norm.weight", &[k_norm_width])?,
+                )
             } else {
-                (qd, kd)
+                (Vec::new(), Vec::new())
             };
-            let q_norm = load("self_attn.q_norm.weight", &[q_norm_width])?;
-            let k_norm = load("self_attn.k_norm.weight", &[k_norm_width])?;
             let mut matrix = |suffix: &str, rows, columns| {
                 dense_mat(
                     &index,
@@ -2609,8 +2623,12 @@ impl OlmoeModel {
                 &mut scratch.hidden,
             )?;
             Self::dense_qkv(&*gpu_dense, gpu_tier.is_enabled(), id, layer, scratch)?;
-            qk_norm_in_place(&mut scratch.query, &layer.q_norm, c.rms_norm_eps)?;
-            qk_norm_in_place(&mut scratch.key, &layer.k_norm, c.rms_norm_eps)?;
+            if !layer.q_norm.is_empty() {
+                qk_norm_in_place(&mut scratch.query, &layer.q_norm, c.rms_norm_eps)?;
+            }
+            if !layer.k_norm.is_empty() {
+                qk_norm_in_place(&mut scratch.key, &layer.k_norm, c.rms_norm_eps)?;
+            }
             prepare_rope_sincos(&mut scratch.sincos, &scratch.rope_bases, position);
             apply_rope_cached(&mut scratch.query, hd, &scratch.sincos);
             apply_rope_cached(&mut scratch.key, hd, &scratch.sincos);
@@ -3431,8 +3449,12 @@ impl OlmoeModel {
                 let k_slice = &mut all_k[local_position * kd..(local_position + 1) * kd];
                 let v_slice = &all_v[local_position * kd..(local_position + 1) * kd];
 
-                qk_norm_in_place(q_slice, &layer.q_norm, c.rms_norm_eps)?;
-                qk_norm_in_place(k_slice, &layer.k_norm, c.rms_norm_eps)?;
+                if !layer.q_norm.is_empty() {
+                    qk_norm_in_place(q_slice, &layer.q_norm, c.rms_norm_eps)?;
+                }
+                if !layer.k_norm.is_empty() {
+                    qk_norm_in_place(k_slice, &layer.k_norm, c.rms_norm_eps)?;
+                }
                 prepare_rope_sincos(&mut scratch.sincos, &scratch.rope_bases, position);
                 apply_rope_cached(q_slice, hd, &scratch.sincos);
                 apply_rope_cached(k_slice, hd, &scratch.sincos);
@@ -8534,6 +8556,63 @@ mod routing_and_topk_tests {
             "Engine 2 sau khởi động lại phải khôi phục được tiền tố prompt từ đĩa NVMe: cached={}",
             metrics.cached_prompt_tokens
         );
+
+        let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn qk_norm_false_loads_and_skips_qk_normalization_in_prefill_and_decode() {
+        let temp_dir =
+            std::env::temp_dir().join(format!("moe_test_no_qknorm_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&temp_dir);
+        fs::create_dir_all(&temp_dir).unwrap();
+
+        let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/qwen3moe/gqa-headdim");
+        for entry in fs::read_dir(&src).unwrap() {
+            let entry = entry.unwrap();
+            let dst = temp_dir.join(entry.file_name());
+            fs::copy(entry.path(), dst).unwrap();
+        }
+        let mut cfg: serde_json::Value =
+            serde_json::from_slice(&fs::read(temp_dir.join("config.json")).unwrap()).unwrap();
+        cfg["qk_norm"] = serde_json::Value::Bool(false);
+        fs::write(
+            temp_dir.join("config.json"),
+            serde_json::to_vec_pretty(&cfg).unwrap(),
+        )
+        .unwrap();
+
+        let mut with_norm =
+            OlmoeModel::load_with_gpu_mode(&src, 100_000, 64, 10_000_000, GpuMode::Cpu).unwrap();
+        let mut without_norm =
+            OlmoeModel::load_with_gpu_mode(&temp_dir, 100_000, 64, 10_000_000, GpuMode::Cpu)
+                .unwrap();
+        assert!(without_norm
+            .layers
+            .iter()
+            .all(|l| l.q_norm.is_empty() && l.k_norm.is_empty()));
+
+        let tokens = [1usize, 2, 3, 4];
+        let logits_with = with_norm.logits(&tokens).unwrap();
+        let logits_without = without_norm.logits(&tokens).unwrap();
+        assert_eq!(logits_with.len(), logits_without.len());
+        assert!(logits_without.iter().flatten().all(|v| v.is_finite()));
+        let max_diff = logits_with
+            .iter()
+            .flatten()
+            .zip(logits_without.iter().flatten())
+            .map(|(a, b)| (a - b).abs())
+            .fold(0.0f32, f32::max);
+        assert!(
+            max_diff > 1e-3,
+            "skipping qk_norm must change logits (max_diff={max_diff})"
+        );
+
+        let out = without_norm
+            .generate_controlled("Hello", 3, None, &|| Ok(()), || Ok(()), None)
+            .unwrap();
+        assert_eq!(out.finish_reason, "length");
+        assert!(!out.token_ids.is_empty());
 
         let _ = fs::remove_dir_all(&temp_dir);
     }
