@@ -912,6 +912,18 @@ impl OlmoeModel {
             Err(std::env::VarError::NotPresent) => true,
             Err(_) => return Err(invalid("MOE_GPU_DENSE must be on or off")),
         };
+        let gpu_expert_slots_requested = match std::env::var("MOE_GPU_EXPERT_SLOTS") {
+            Ok(value) => parse_gpu_expert_slots(Some(&value))?,
+            Err(std::env::VarError::NotPresent) => None,
+            Err(_) => return Err(invalid("MOE_GPU_EXPERT_SLOTS must be a positive integer")),
+        };
+        if gpu_expert_slots_requested.is_some()
+            && (gpu_mode == GpuMode::Cpu || !gpu_expert_tier_enabled)
+        {
+            return Err(invalid(
+                "MOE_GPU_EXPERT_SLOTS requires MOE_GPU_MODE=auto and MOE_GPU_EXPERT_TIER=on",
+            ));
+        }
         let memory_trace_enabled = match std::env::var("MOE_MEMORY_TRACE") {
             Ok(value) => parse_memory_trace_mode(Some(&value))?,
             Err(std::env::VarError::NotPresent) => false,
@@ -1227,7 +1239,13 @@ impl OlmoeModel {
                     let scale_slot_bytes = (config.hidden_size + 2 * config.intermediate_size)
                         * std::mem::size_of::<f32>();
                     let single_expert_bytes = weight_slot_bytes + scale_slot_bytes;
-                    let max_pool_slots = expert_cache_budget / single_expert_bytes;
+                    let available_pool_slots = expert_cache_budget / single_expert_bytes;
+                    let (max_pool_slots, expert_cache_budget) = resolve_gpu_expert_pool_slots(
+                        gpu_expert_slots_requested,
+                        available_pool_slots,
+                        expert_cache_budget,
+                        single_expert_bytes,
+                    )?;
                     let expert_pool = if max_pool_slots > 0 {
                         crate::gpu::GpuExpertPool::new(
                             &engine,
@@ -1238,6 +1256,17 @@ impl OlmoeModel {
                     } else {
                         None
                     };
+                    if let Some(requested_slots) = gpu_expert_slots_requested {
+                        if expert_pool.is_none() {
+                            return Err(io::Error::new(
+                                io::ErrorKind::OutOfMemory,
+                                format!(
+                                    "VRAM guard: failed to allocate requested MOE_GPU_EXPERT_SLOTS={requested_slots} ({} MiB) on GPU",
+                                    requested_slots.saturating_mul(single_expert_bytes) / 1_048_576
+                                ),
+                            ));
+                        }
+                    }
                     let pinned_upload_buf = if gpu_expert_tier_enabled {
                         crate::gpu::PinnedBuffer::alloc(&engine, single_expert_bytes)
                     } else {
@@ -1295,6 +1324,16 @@ impl OlmoeModel {
             None
         };
 
+        if let Some(requested_slots) = gpu_expert_slots_requested {
+            if gpu_dense.is_none() {
+                return Err(io::Error::new(
+                    io::ErrorKind::OutOfMemory,
+                    format!(
+                        "VRAM guard: MOE_GPU_EXPERT_SLOTS={requested_slots} requested, but GPU VRAM tier could not initialize (insufficient VRAM or CUDA unavailable)"
+                    ),
+                ));
+            }
+        }
         let gpu_expert_compute_enabled = gpu_dense
             .as_ref()
             .is_some_and(|storage| storage.expert_kernels.is_some());
@@ -4879,6 +4918,43 @@ fn parse_gpu_expert_tier_mode(value: Option<&str>) -> io::Result<bool> {
         Some("off") => Ok(false),
         _ => Err(invalid("MOE_GPU_EXPERT_TIER must be on or off")),
     }
+}
+
+fn parse_gpu_expert_slots(value: Option<&str>) -> io::Result<Option<usize>> {
+    match value {
+        None => Ok(None),
+        Some(raw) => match raw.trim().parse::<usize>() {
+            Ok(n) if n > 0 => Ok(Some(n)),
+            _ => Err(invalid(
+                "MOE_GPU_EXPERT_SLOTS must be a positive integer (use MOE_GPU_EXPERT_TIER=off to disable VRAM pool)",
+            )),
+        },
+    }
+}
+
+fn resolve_gpu_expert_pool_slots(
+    requested: Option<usize>,
+    available_slots: usize,
+    available_budget_bytes: usize,
+    single_expert_bytes: usize,
+) -> io::Result<(usize, usize)> {
+    let Some(req) = requested else {
+        return Ok((available_slots, available_budget_bytes));
+    };
+    if req > available_slots {
+        let req_mib = req.saturating_mul(single_expert_bytes) / 1_048_576;
+        let avail_mib = available_budget_bytes / 1_048_576;
+        return Err(io::Error::new(
+            io::ErrorKind::OutOfMemory,
+            format!(
+                "VRAM guard: MOE_GPU_EXPERT_SLOTS={req} requires {req_mib} MiB, but available VRAM expert budget is {avail_mib} MiB (max {available_slots} slots); reduce MOE_GPU_EXPERT_SLOTS or set MOE_GPU_DENSE=off"
+            ),
+        ));
+    }
+    let effective_bytes = req
+        .checked_mul(single_expert_bytes)
+        .ok_or_else(|| invalid("MOE_GPU_EXPERT_SLOTS byte count overflow"))?;
+    Ok((req, effective_bytes))
 }
 
 fn parse_lookahead_mode(value: Option<&str>) -> io::Result<bool> {
@@ -8615,5 +8691,39 @@ mod routing_and_topk_tests {
         assert!(!out.token_ids.is_empty());
 
         let _ = fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn gpu_expert_slots_parsing_and_vram_guard_bounds() {
+        assert_eq!(parse_gpu_expert_slots(None).unwrap(), None);
+        assert_eq!(parse_gpu_expert_slots(Some("50")).unwrap(), Some(50));
+        assert_eq!(parse_gpu_expert_slots(Some(" 100 ")).unwrap(), Some(100));
+        assert!(parse_gpu_expert_slots(Some("0")).is_err());
+        assert!(parse_gpu_expert_slots(Some("-5")).is_err());
+        assert!(parse_gpu_expert_slots(Some("abc")).is_err());
+
+        let single = 6 * 1024 * 1024;
+        let avail_slots = 299;
+        let avail_bytes = avail_slots * single + 1234;
+
+        // Default (unset): preserves full available slots & budget.
+        assert_eq!(
+            resolve_gpu_expert_pool_slots(None, avail_slots, avail_bytes, single).unwrap(),
+            (avail_slots, avail_bytes)
+        );
+        // Explicit cap within VRAM budget: locks both slots and cache budget.
+        assert_eq!(
+            resolve_gpu_expert_pool_slots(Some(50), avail_slots, avail_bytes, single).unwrap(),
+            (50, 50 * single)
+        );
+        assert_eq!(
+            resolve_gpu_expert_pool_slots(Some(299), avail_slots, avail_bytes, single).unwrap(),
+            (299, 299 * single)
+        );
+        // Explicit cap exceeding available VRAM: refuses startup with OutOfMemory.
+        let err =
+            resolve_gpu_expert_pool_slots(Some(300), avail_slots, avail_bytes, single).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::OutOfMemory);
+        assert!(err.to_string().contains("VRAM guard"));
     }
 }

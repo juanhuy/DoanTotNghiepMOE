@@ -4404,3 +4404,13 @@ Mục tiêu đã chốt: chạy Qwen3-30B-A3B INT8 (~31GB, gấp đôi RAM máy)
   - `python3 tools/check.py --rust`: **PASS** (40 evidence artifacts, 118 Python tests, `cargo fmt`, `cargo clippy --all-targets --locked -- -D warnings`, 133 lib + 24 bin/integration Rust tests).
   - Smoke `MOE_GPU_MODE=cpu cargo run --example dump_logits -- models/trainmoe-int8 ...`: **PASS** (`7 positions`, logits hữu hạn, top-5 token IDs hợp lệ trên prompt GPT-2).
 - **Giới hạn / chưa kiểm:** Chưa chạy CUDA GPU thực tế và chưa chạy đối chiếu logits Rust vs PyTorch trên `best.pt` trong sandbox (sandbox không có `torch` và GPU). `models/trainmoe-int8` chưa có file `tokenizer.json` của GPT-2 (cần bổ sung qua `--tokenizer-json` nếu chạy endpoint chat/Web UI bằng text).
+
+
+## 2026-12-21 — Thêm biến `MOE_GPU_EXPERT_SLOTS` kiểm soát số slot VRAM và chặn khởi động khi vượt VRAM
+
+- **Thay đổi:**
+  - `src/olmoe.rs`: thêm biến môi trường tùy chọn `MOE_GPU_EXPERT_SLOTS=<N>` (`parse_gpu_expert_slots`, `resolve_gpu_expert_pool_slots`). Khi không đặt biến, giữ nguyên hành vi tự tính `available_pool_slots` như cũ. Khi đặt `N`: nếu `N <= available_pool_slots`, khóa cứng cả `GpuExpertPool` và `GpuExpertCache` đúng `N` slot; nếu `N > available_pool_slots` (hoặc không có GPU / `MOE_GPU_EXPERT_TIER=off` / cấp phát CUDA thất bại), trả lỗi `OutOfMemory` (`VRAM guard`) từ chối khởi động an toàn. Thêm unit test `gpu_expert_slots_parsing_and_vram_guard_bounds`.
+  - `tools/demo.sh`: thêm cờ tùy chọn `--vram-slots <N>` ánh xạ sang `MOE_GPU_EXPERT_SLOTS`.
+- **Kiểm tra:**
+  - `bash -n tools/demo.sh` và `python3 tools/check.py --rust`: **PASS** (118 Python tests, `cargo fmt`, `cargo clippy --all-targets --locked -- -D warnings`, 134 lib + 24 bin/integration Rust tests).
+- **Giới hạn:** Chưa chạy kiểm chứng thực tế trên GPU CUDA trong sandbox (không có thiết bị GPU trong sandbox); cần chạy thử `--vram-slots` trực tiếp trên máy có GPU trước khi demo.
